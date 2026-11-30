@@ -1626,9 +1626,11 @@
               acc: base.acc, label: base.label
             };
           }
-          if (state.gpsSourceMode === 'chonburi' || state.gpsSourceMode === 'bkk') { resolve(simulated(SIM_LOCATIONS[state.gpsSourceMode])); return; }
+          // Real version: only the phone's own GPS is accepted, never a simulated position.
+          const strict = SERVER_MODE || state.gpsSourceMode === 'real_strict';
+          if (!SERVER_MODE && (state.gpsSourceMode === 'chonburi' || state.gpsSourceMode === 'bkk')) { resolve(simulated(SIM_LOCATIONS[state.gpsSourceMode])); return; }
           if (!navigator.geolocation) {
-            if (state.gpsSourceMode === 'real_strict') { reject(new Error('โทรศัพท์หรือเบราว์เซอร์นี้ไม่รองรับ GPS')); return; }
+            if (strict) { reject(new Error('โทรศัพท์หรือเบราว์เซอร์นี้ไม่รองรับ GPS')); return; }
             resolve(simulated(SIM_LOCATIONS.chonburi)); return;
           }
           state.isFetchingGps = true;
@@ -1641,12 +1643,19 @@
                 acc: pos.coords.accuracy || 15, label: 'พิกัดจากโทรศัพท์'
               });
             },
-            function () {
+            function (err) {
               state.isFetchingGps = false;
-              if (state.gpsSourceMode === 'real_strict') { reject(new Error('หาตำแหน่งไม่ได้ เปิด GPS และอนุญาตให้เข้าถึงตำแหน่ง แล้วลองใหม่')); return; }
+              if (strict) {
+                const msg = err && err.code === 1
+                  ? 'ยังไม่ได้อนุญาตให้เว็บนี้ใช้ตำแหน่ง เปิดสิทธิ์ตำแหน่งในการตั้งค่าเบราว์เซอร์ แล้วลองใหม่'
+                  : err && err.code === 3
+                    ? 'หาตำแหน่งนานเกินไป ออกไปที่โล่งหรือใกล้หน้าต่าง แล้วลองใหม่'
+                    : 'หาตำแหน่งไม่ได้ เปิด GPS (ตำแหน่ง) ในมือถือ แล้วลองใหม่';
+                reject(new Error(msg)); return;
+              }
               resolve(simulated(SIM_LOCATIONS.chonburi));
             },
-            { enableHighAccuracy: true, timeout: 5000, maximumAge: 0 }
+            { enableHighAccuracy: true, timeout: SERVER_MODE ? 20000 : 5000, maximumAge: 0 }
           );
         });
       }
@@ -2289,6 +2298,12 @@
       }
 
       // Small OpenStreetMap preview (3x3 tiles at zoom 16) with a pin at the photo's location.
+      // If a map tile fails, try a second free tile server once, then show the fallback note.
+      window.mapTileError = function (img) {
+        if (img.dataset.alt && !img.dataset.tried) { img.dataset.tried = '1'; img.src = img.dataset.alt; return; }
+        const box = img.closest('.map-box');
+        if (box) box.classList.add('map-failed');
+      };
       function mapHtml(lat, lng) {
         const z = 16, n = Math.pow(2, z) * 256;
         const latR = lat * Math.PI / 180;
@@ -2298,13 +2313,14 @@
         let imgs = '';
         for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) {
           const left = (tx + dx) * 256 - px, top = (ty + dy) * 256 - py;
-          imgs += '<img alt="" loading="lazy" src="https://tile.openstreetmap.org/' + z + '/' + (tx + dx) + '/' + (ty + dy) + '.png" style="left:calc(50% + ' + left.toFixed(0) + 'px);top:calc(50% + ' + top.toFixed(0) + 'px)" onerror="this.closest(\'.map-box\').classList.add(\'map-failed\')" />';
+          const tilePath = z + '/' + (tx + dx) + '/' + (ty + dy) + '.png';
+          imgs += '<img alt="" src="https://tile.openstreetmap.org/' + tilePath + '" data-alt="https://basemaps.cartocdn.com/rastertiles/voyager/' + tilePath + '" style="left:calc(50% + ' + left.toFixed(0) + 'px);top:calc(50% + ' + top.toFixed(0) + 'px)" onerror="mapTileError(this)" />';
         }
         return '<div class="map-box">' + imgs +
           '<div class="map-fallback absolute inset-0 hidden flex-col items-center justify-center text-center text-sm text-slate-600 bg-slate-100 p-3"><i data-lucide="map" class="w-6 h-6 mb-1"></i>โหลดแผนที่ไม่ได้ในหน้านี้<br />แตะ "ดูแผนที่" เพื่อเปิดใน Google Maps</div>' +
           '<svg class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-full w-8 h-8 drop-shadow" viewBox="0 0 24 24" aria-hidden="true"><path fill="#E11D48" d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg>' +
           '<span class="absolute top-2 left-2 rounded-md bg-white/90 px-2 py-0.5 text-[11px] font-semibold tabular-nums">' + lat.toFixed(5) + ', ' + lng.toFixed(5) + '</span>' +
-          '<span class="absolute bottom-1 right-1.5 rounded bg-white/80 px-1 text-[10px] text-slate-600">© OpenStreetMap</span></div>';
+          '<span class="absolute bottom-1 right-1.5 rounded bg-white/80 px-1 text-[10px] text-slate-600">© OpenStreetMap © CARTO</span></div>';
       }
 
       // ---- Inbox (notices to staff) ----
@@ -3217,6 +3233,7 @@
           .catch(function (err) { state.currentGps = null; state.gpsBlockReason = err.message; renderCheckinState(); refreshIcons(); showToast(err.message, 'error'); });
       }
       function handleSimPhotoClick() {
+        if (SERVER_MODE) return;
         if (!state.gpsEnabled) { showToast('GPS ปิดอยู่ เปิด GPS ก่อนถ่ายรูป', 'error'); return; }
         state.gpsBlockReason = '';
         acquireGpsForPhoto()
@@ -4263,7 +4280,9 @@
       function startServer() {
         state.employees = []; state.logs = []; state.assistRequests = []; state.notices = [];
         state.monthlyRates = {}; state.monthlyBills = {}; state.customHolidays = []; state.pins = {};
-        ['btn-load-demo', 'btn-load-demo-summary'].forEach(function (id) { document.getElementById(id).classList.add('srv-hide'); });
+        // Real version: no demo data, simulated photos or simulated GPS.
+        ['btn-load-demo', 'btn-load-demo-summary', 'btn-sim-photo', 'gps-dev-tools'].forEach(function (id) { document.getElementById(id).classList.add('srv-hide'); });
+        state.gpsSourceMode = 'real_strict';
         state.srvToken = readToken();
         renderAll();
         if (!state.srvToken) { showSignin(); return; }
