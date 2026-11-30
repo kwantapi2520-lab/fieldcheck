@@ -2298,30 +2298,19 @@
       }
 
       // Small OpenStreetMap preview (3x3 tiles at zoom 16) with a pin at the photo's location.
-      // If a map tile fails, try a second free tile server once, then show the fallback note.
-      window.mapTileError = function (img) {
-        if (img.dataset.alt && !img.dataset.tried) { img.dataset.tried = '1'; img.src = img.dataset.alt; return; }
-        const box = img.closest('.map-box');
-        if (box) box.classList.add('map-failed');
-      };
+      // Map preview: OpenStreetMap's official embed (free, no key; tile servers block direct tile use).
       function mapHtml(lat, lng) {
-        const z = 16, n = Math.pow(2, z) * 256;
-        const latR = lat * Math.PI / 180;
-        const px = (lng + 180) / 360 * n;
-        const py = (1 - Math.log(Math.tan(latR) + 1 / Math.cos(latR)) / Math.PI) / 2 * n;
-        const tx = Math.floor(px / 256), ty = Math.floor(py / 256);
-        let imgs = '';
-        for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) {
-          const left = (tx + dx) * 256 - px, top = (ty + dy) * 256 - py;
-          const tilePath = z + '/' + (tx + dx) + '/' + (ty + dy) + '.png';
-          imgs += '<img alt="" src="https://tile.openstreetmap.org/' + tilePath + '" data-alt="https://basemaps.cartocdn.com/rastertiles/voyager/' + tilePath + '" style="left:calc(50% + ' + left.toFixed(0) + 'px);top:calc(50% + ' + top.toFixed(0) + 'px)" onerror="mapTileError(this)" />';
+        const dLat = 0.0035, dLng = 0.005;
+        const bbox = [lng - dLng, lat - dLat, lng + dLng, lat + dLat].map(function (v) { return v.toFixed(5); }).join(',');
+        const src = 'https://www.openstreetmap.org/export/embed.html?bbox=' + bbox + '&layer=mapnik&marker=' + lat.toFixed(5) + ',' + lng.toFixed(5);
+        const coords = '<span class="absolute top-2 left-2 rounded-md bg-white/90 px-2 py-0.5 text-[11px] font-semibold tabular-nums">' + lat.toFixed(5) + ', ' + lng.toFixed(5) + '</span>';
+        if (!SERVER_MODE) {
+          return '<div class="map-box map-failed">' + coords +
+            '<div class="map-fallback absolute inset-0 flex-col items-center justify-center text-center text-sm text-slate-600 bg-slate-100 p-3"><i data-lucide="map" class="w-6 h-6 mb-1"></i>แผนที่แสดงในเวอร์ชันจริง<br />แตะ "ดูแผนที่" เพื่อเปิดใน Google Maps</div></div>';
         }
-        return '<div class="map-box">' + imgs +
-          '<div class="map-fallback absolute inset-0 hidden flex-col items-center justify-center text-center text-sm text-slate-600 bg-slate-100 p-3"><i data-lucide="map" class="w-6 h-6 mb-1"></i>โหลดแผนที่ไม่ได้ในหน้านี้<br />แตะ "ดูแผนที่" เพื่อเปิดใน Google Maps</div>' +
-          '<svg class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-full w-8 h-8 drop-shadow" viewBox="0 0 24 24" aria-hidden="true"><path fill="#E11D48" d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg>' +
-          '<span class="absolute top-2 left-2 rounded-md bg-white/90 px-2 py-0.5 text-[11px] font-semibold tabular-nums">' + lat.toFixed(5) + ', ' + lng.toFixed(5) + '</span>' +
-          '<span class="absolute bottom-1 right-1.5 rounded bg-white/80 px-1 text-[10px] text-slate-600">© OpenStreetMap © CARTO</span></div>';
+        return '<div class="map-box"><iframe title="แผนที่ตำแหน่งที่ถ่ายรูป" src="' + src + '" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" style="position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none"></iframe>' + coords + '</div>';
       }
+
 
       // ---- Inbox (notices to staff) ----
       function addNotice(empId, kind, text) {
