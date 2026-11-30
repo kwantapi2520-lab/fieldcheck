@@ -41,6 +41,7 @@
     /* Segmented switch in the app bar */
     .tab-btn { color: var(--ink); }
     .tab-btn[aria-current="page"] { background: var(--ink); color: #fff; }
+    .sec-off { display: none !important; }
 
     /* Big round action button */
     .punch {
@@ -135,7 +136,7 @@
   <!-- App bar -->
   <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200" style="padding-top: env(safe-area-inset-top);">
     <div class="max-w-3xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
-      <div class="w-10 h-10 rounded-xl bg-ink text-vis flex items-center justify-center shrink-0" title="FieldCheck">
+      <div id="header-logo" class="w-10 h-10 rounded-xl bg-ink text-vis flex items-center justify-center shrink-0" title="FieldCheck">
         <i data-lucide="map-pin-check" class="w-5 h-5"></i>
       </div>
       <nav id="main-nav" aria-label="เมนูหลัก">
@@ -144,10 +145,12 @@
           <span id="tab-summary-label">ทีม</span>
           <span id="nav-pending-badge" class="hidden min-w-[18px] h-[18px] px-1 rounded-full bg-rose-600 text-white text-[10px] font-bold leading-[18px] text-center">0</span>
         </button>
+        <button id="tab-btn-report" type="button" class="tab-btn hidden h-9 px-1 text-sm font-semibold">สรุป</button>
         <button id="tab-btn-logs" type="button" class="tab-btn h-9 px-2 text-sm font-semibold"><span id="tab-logs-label">ประวัติ</span></button>
+        <button id="tab-btn-rules" type="button" class="tab-btn hidden h-9 px-1 text-sm font-semibold whitespace-nowrap">ข้อกำหนด</button>
       </nav>
       <button id="header-avatar-btn" type="button" class="w-10 h-10 shrink-0 rounded-full" aria-label="สลับบัญชีผู้ใช้">
-        <span id="header-avatar" class="w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold text-white bg-ink ring-2 ring-white shadow">แอด</span>
+        <span id="header-avatar" class="w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold text-white bg-ink ring-2 ring-white shadow">หน.</span>
       </button>
       <select id="current-user-select" class="hidden" aria-hidden="true" tabindex="-1"></select>
     </div>
@@ -162,7 +165,11 @@
     <section id="view-checkin" class="hidden space-y-4">
       <!-- Cover: one compact band -->
       <div class="staff-cover rounded-3xl px-4 py-3.5 sm:px-5 text-white flex items-center gap-3">
-        <span id="cover-avatar" class="w-12 h-12 sm:w-14 sm:h-14 rounded-full ring-[3px] ring-white/25 shrink-0 flex items-center justify-center text-lg font-bold text-white bg-brand">-</span>
+        <button id="cover-avatar-btn" type="button" class="relative shrink-0 rounded-full" aria-label="เปลี่ยนรูปโปรไฟล์">
+          <span id="cover-avatar" class="w-12 h-12 sm:w-14 sm:h-14 rounded-full ring-[3px] ring-white/25 flex items-center justify-center text-lg font-bold text-white bg-brand overflow-hidden">-</span>
+          <span class="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-white text-ink flex items-center justify-center shadow"><i data-lucide="camera" class="w-3.5 h-3.5"></i></span>
+        </button>
+        <input id="avatar-input" type="file" accept="image/*" class="hidden" />
         <div class="min-w-0 flex-1">
           <p id="staff-banner-name" class="text-base sm:text-xl font-bold leading-snug">-</p>
           <div class="flex flex-wrap items-center gap-x-1.5 gap-y-1 mt-0.5 text-xs sm:text-sm">
@@ -213,7 +220,7 @@
         <button type="button" data-quick="logs" class="tile"><span class="tile-icon"><i data-lucide="history" class="w-7 h-7"></i></span><span>ประวัติลงเวลา<span class="tile-sub">เวลาเข้า-ออกย้อนหลัง</span></span></button>
         <button id="btn-open-assist-modal" type="button" class="tile"><span class="tile-icon" style="background:linear-gradient(140deg,#34D399,#10B981)"><i data-lucide="life-buoy" class="w-7 h-7"></i></span><span>ขอแก้ไขเวลา<span class="tile-sub">ลืมกด แบตหมด อับสัญญาณ</span></span></button>
         <button id="quick-leave-btn" type="button" class="tile"><span class="tile-icon" style="background:linear-gradient(140deg,#FCD34D,#F59E0B)"><i data-lucide="file-text" class="w-7 h-7"></i></span><span>ใบลาของฉัน<span class="tile-sub">ยื่นลา ดูสถานะอนุมัติ</span></span></button>
-        <button id="inbox-tile" type="button" data-quick="inbox" class="tile relative"><span id="inbox-badge" class="tile-badge hidden">0</span><span class="tile-icon" style="background:linear-gradient(140deg,#FB7185,#E11D48)"><i data-lucide="mail" class="w-7 h-7"></i></span><span>ข้อความ<span class="tile-sub">ผลอนุมัติจากแอดมิน</span></span></button>
+        <button id="inbox-tile" type="button" data-quick="inbox" class="tile relative"><span id="inbox-badge" class="tile-badge hidden">0</span><span class="tile-icon" style="background:linear-gradient(140deg,#FB7185,#E11D48)"><i data-lucide="mail" class="w-7 h-7"></i></span><span>ข้อความ<span class="tile-sub">ผลอนุมัติจากหัวหน้างาน</span></span></button>
         <button type="button" data-quick="fuel" class="tile"><span class="tile-icon" style="background:linear-gradient(140deg,#60A5FA,#4F46E5)"><i data-lucide="fuel" class="w-7 h-7"></i></span><span>ค่าน้ำมันของฉัน<span class="tile-sub">ยอดสะสมเดือนนี้</span></span></button>
       </div>
       <button type="button" data-quick="switch" class="w-full bg-white rounded-2xl shadow-[0_2px_10px_rgba(20,33,61,0.08)] h-14 px-4 flex items-center justify-center gap-2 text-base font-bold text-slate-700 active:scale-[0.99] transition-transform">
@@ -472,7 +479,7 @@
       </div>
 
       <!-- How fuel money is calculated -->
-      <details id="fuel-rules-panel" class="bg-white rounded-3xl group" open>
+      <details id="fuel-rules-panel" data-sec="rules" class="bg-white rounded-3xl group" open>
         <summary class="flex items-center justify-between gap-2 px-4 py-3.5 cursor-pointer">
           <span class="flex items-center gap-2.5">
             <span class="w-9 h-9 rounded-xl bg-brand-50 text-brand flex items-center justify-center shrink-0"><i data-lucide="receipt-text" class="w-5 h-5"></i></span>
@@ -489,7 +496,7 @@
       </details>
 
       <!-- Approvals -->
-      <div id="admin-approvals-panel" class="bg-white rounded-3xl p-4 space-y-4">
+      <div id="admin-approvals-panel" data-sec="table" class="bg-white rounded-3xl p-4 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 class="text-lg font-bold">รออนุมัติ</h2>
@@ -518,12 +525,54 @@
         </div>
       </div>
 
+      <!-- Supervisor report -->
+      <div id="report-panel" data-sec="report" class="bg-white rounded-3xl p-4 space-y-3">
+        <div class="flex flex-wrap items-start justify-between gap-2">
+          <div>
+            <h2 class="text-lg font-bold">รายงานสรุป</h2>
+            <p class="text-sm text-slate-500">วันทำงานและค่าน้ำมัน รายวัน รายสัปดาห์ หรือรายเดือน</p>
+          </div>
+          <button id="btn-report-csv" type="button" class="h-10 px-3.5 rounded-xl bg-ink text-white text-sm font-bold flex items-center gap-1.5"><i data-lucide="download" class="w-4 h-4 text-vis"></i>ดาวน์โหลดรายงาน</button>
+        </div>
+        <div id="report-period" class="grid grid-cols-3 rounded-xl border-2 border-ink overflow-hidden divide-x-2 divide-ink" role="tablist" aria-label="ช่วงเวลา">
+          <button type="button" data-period="day" class="h-10 text-sm font-semibold">รายวัน</button>
+          <button type="button" data-period="week" class="h-10 text-sm font-semibold">รายสัปดาห์</button>
+          <button type="button" data-period="month" class="h-10 text-sm font-semibold">รายเดือน</button>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" data-report-step="-1" class="w-11 h-11 rounded-xl border border-slate-200 flex items-center justify-center shrink-0" aria-label="ช่วงก่อนหน้า"><i data-lucide="chevron-left" class="w-5 h-5"></i></button>
+          <div class="flex-1 min-w-0 text-center">
+            <p id="report-range" class="font-bold leading-tight">-</p>
+            <label class="text-xs text-slate-500">เลือกวันที่ <input id="report-date" type="date" class="ml-1 h-8 rounded-lg border border-slate-300 px-2 text-xs" /></label>
+          </div>
+          <button type="button" data-report-step="1" class="w-11 h-11 rounded-xl border border-slate-200 flex items-center justify-center shrink-0" aria-label="ช่วงถัดไป"><i data-lucide="chevron-right" class="w-5 h-5"></i></button>
+        </div>
+        <div>
+          <label for="report-person" class="block text-xs font-semibold mb-1">พนักงาน</label>
+          <select id="report-person" class="w-full h-11 rounded-xl border border-slate-300 px-3 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-ink"></select>
+        </div>
+        <div id="report-kpis" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+        <div class="overflow-x-auto rounded-xl border border-slate-200">
+          <table class="sched w-full border-collapse text-sm min-w-[640px]">
+            <thead id="report-head" class="bg-slate-50"></thead>
+            <tbody id="report-body" class="divide-y divide-slate-100"></tbody>
+            <tfoot id="report-foot" class="bg-slate-50 font-bold"></tfoot>
+          </table>
+        </div>
+        <p id="report-note" class="text-xs text-slate-500"></p>
+      </div>
+
       <!-- Team schedule grid -->
-      <div id="team-schedule-panel" class="bg-white rounded-3xl overflow-hidden">
+      <div id="team-schedule-panel" data-sec="table" class="bg-white rounded-3xl overflow-hidden">
         <div class="px-4 pt-4 pb-3 flex flex-wrap items-end justify-between gap-2">
           <div>
-            <h2 class="text-lg font-bold">ตารางลงเวลา <span id="team-schedule-month" class="font-normal text-slate-500"></span></h2>
+            <h2 class="text-lg font-bold">ตารางลงเวลา</h2>
             <p class="text-sm text-slate-500">แตะช่องเพื่อดูรายละเอียดวันนั้น</p>
+          </div>
+          <div class="w-full flex items-center justify-between gap-2 rounded-2xl border-2 border-ink px-1.5 py-1">
+            <button type="button" data-month-step="-1" class="w-10 h-10 rounded-xl hover:bg-slate-100 flex items-center justify-center" aria-label="เดือนก่อน"><i data-lucide="chevron-left" class="w-5 h-5"></i></button>
+            <p id="team-schedule-month" class="font-bold">-</p>
+            <button type="button" data-month-step="1" class="w-10 h-10 rounded-xl hover:bg-slate-100 flex items-center justify-center" aria-label="เดือนถัดไป"><i data-lucide="chevron-right" class="w-5 h-5"></i></button>
           </div>
           <div class="flex flex-wrap gap-1.5 text-xs font-semibold">
             <span class="px-2 py-0.5 rounded bg-brand text-white">ตรงเวลา</span>
@@ -538,7 +587,7 @@
       </div>
 
       <!-- Attendance summary -->
-      <div id="team-attendance-panel" class="bg-white rounded-3xl overflow-hidden">
+      <div id="team-attendance-panel" data-sec="table" class="bg-white rounded-3xl overflow-hidden">
         <div class="px-4 pt-4 pb-3">
           <h2 class="text-lg font-bold">สรุปเวลาทำงาน</h2>
           <p class="text-sm text-slate-500">วันทำงาน มาสาย ลา และขาดงาน ของเดือนที่เลือก</p>
@@ -560,7 +609,7 @@
       </div>
 
       <!-- Per-person totals -->
-      <div id="admin-totals-panel" class="bg-white rounded-3xl p-4 space-y-3">
+      <div id="admin-totals-panel" data-sec="table" class="bg-white rounded-3xl p-4 space-y-3">
         <div>
           <h2 class="text-lg font-bold">ทีมงานรายคน</h2>
           <p id="admin-totals-desc" class="text-sm text-slate-500">ยอดวันนี้และยอดสุทธิของเดือนที่เลือก</p>
@@ -569,7 +618,7 @@
       </div>
 
       <!-- Controls -->
-      <div class="bg-white rounded-3xl p-4 space-y-3">
+      <div data-sec="report" class="bg-white rounded-3xl p-4 space-y-3">
         <div class="grid grid-cols-2 gap-2.5">
           <div>
             <label for="summary-date" class="block text-sm font-semibold mb-1">ดูรายวัน</label>
@@ -578,19 +627,6 @@
           <div>
             <label for="summary-month" class="block text-sm font-semibold mb-1">ดูรายเดือน</label>
             <input id="summary-month" type="month" class="w-full h-11 rounded-xl border border-slate-300 px-2.5 text-sm font-semibold bg-white focus:outline-none focus:ring-2 focus:ring-ink" />
-          </div>
-        </div>
-        <div id="summary-rules-bar" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          <div>
-            <label for="eval-scope" class="block text-sm font-semibold mb-1">ช่วงนับวันขาดงาน</label>
-            <select id="eval-scope" class="w-full h-11 rounded-xl border border-slate-300 bg-white px-2.5 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-ink">
-              <option value="month_to_date" selected>วันที่ 1 ถึงวันนี้</option>
-              <option value="last5">5 วันทำงานล่าสุด (ทดสอบ)</option>
-            </select>
-          </div>
-          <div>
-            <label for="absent-penalty-input" class="block text-sm font-semibold mb-1">หักขาดงาน (บาท/วัน)</label>
-            <input id="absent-penalty-input" type="number" min="0" step="50" value="200" class="w-full h-11 rounded-xl border border-slate-300 bg-white px-2.5 text-sm font-bold tabular-nums focus:outline-none focus:ring-2 focus:ring-ink disabled:bg-slate-100" />
           </div>
         </div>
         <div class="flex flex-wrap gap-2">
@@ -604,7 +640,7 @@
       </div>
 
       <!-- KPI -->
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+      <div data-sec="report" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
         <div class="bg-white rounded-2xl p-3.5">
           <p class="text-sm text-slate-500">วันทำงาน</p>
           <p id="kpi-total-days" class="text-lg font-bold tabular-nums mt-0.5">0 วัน</p>
@@ -624,7 +660,7 @@
       </div>
 
       <!-- Calendar -->
-      <div class="bg-white rounded-3xl p-4 space-y-3">
+      <div data-sec="report" class="bg-white rounded-3xl p-4 space-y-3">
         <div>
           <h2 class="text-base font-bold">ปฏิทิน <span id="calendar-month-title" class="font-normal text-slate-500">-</span></h2>
           <p class="text-sm text-slate-500">แตะวันที่เพื่อดูตารางรายวันด้านล่าง</p>
@@ -635,27 +671,10 @@
           </div>
           <div id="work-calendar-grid" class="grid grid-cols-7 gap-1"></div>
         </div>
-        <div id="custom-holidays-bar" class="pt-3 border-t border-slate-100 space-y-2.5">
-          <p class="text-sm font-semibold">วันหยุดพิเศษ (ได้ 1.5 เท่าเหมือนวันอาทิตย์)</p>
-          <div id="custom-holidays-chips" class="flex flex-wrap items-center gap-1.5"></div>
-          <form id="form-add-holiday" class="hidden grid grid-cols-1 sm:grid-cols-12 gap-2 rounded-2xl bg-ink-50 p-3">
-            <div class="sm:col-span-4">
-              <label for="new-holiday-date" class="block text-xs font-semibold mb-1">วันที่</label>
-              <input id="new-holiday-date" type="date" required class="w-full h-10 rounded-xl border border-slate-300 bg-white px-2.5 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-ink" />
-            </div>
-            <div class="sm:col-span-5">
-              <label for="new-holiday-name" class="block text-xs font-semibold mb-1">ชื่อวันหยุด</label>
-              <input id="new-holiday-name" type="text" placeholder="เช่น วันหยุดบริษัท" class="w-full h-10 rounded-xl border border-slate-300 bg-white px-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-ink" />
-            </div>
-            <div class="sm:col-span-3 flex items-end">
-              <button type="submit" class="w-full h-10 rounded-xl bg-ink text-white text-sm font-bold">เพิ่มวันหยุด</button>
-            </div>
-          </form>
-        </div>
       </div>
 
       <!-- Daily table -->
-      <div class="bg-white rounded-3xl overflow-hidden">
+      <div id="daily-table-panel" data-sec="report" class="scroll-mt-20 bg-white rounded-3xl overflow-hidden">
         <div class="px-4 py-3 flex flex-wrap items-center justify-between gap-2 border-b border-slate-100">
           <div>
             <h2 class="text-base font-bold">ค่าน้ำมันรายวัน</h2>
@@ -691,7 +710,7 @@
       </div>
 
       <!-- Monthly table -->
-      <div class="bg-white rounded-3xl overflow-hidden">
+      <div data-sec="report" class="bg-white rounded-3xl overflow-hidden">
         <div class="px-4 py-3 border-b border-slate-100">
           <h2 class="text-base font-bold">ค่าน้ำมันรายเดือน</h2>
           <p id="eval-window-note" class="text-sm text-slate-500"></p>
@@ -725,8 +744,48 @@
         </div>
       </div>
 
+      <!-- Supervisor rules & settings -->
+      <div id="admin-rules-panel" data-sec="rules" class="bg-white rounded-3xl p-4 space-y-4">
+        <div>
+          <h2 class="text-lg font-bold">ข้อกำหนดการหักเงิน</h2>
+          <p class="text-sm text-slate-500">ใช้คำนวณค่าน้ำมันของทุกคน</p>
+        </div>
+        <div id="summary-rules-bar" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label for="eval-scope" class="block text-sm font-semibold mb-1">ช่วงนับวันขาดงาน</label>
+            <select id="eval-scope" class="w-full h-11 rounded-xl border border-slate-300 bg-white px-2.5 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-ink">
+              <option value="month_to_date" selected>วันที่ 1 ถึงวันนี้</option>
+              <option value="last5">5 วันทำงานล่าสุด (ทดสอบ)</option>
+            </select>
+          </div>
+          <div>
+            <label for="absent-penalty-input" class="block text-sm font-semibold mb-1">หักขาดงาน (บาท/วัน)</label>
+            <input id="absent-penalty-input" type="number" min="0" step="50" value="200" class="w-full h-11 rounded-xl border border-slate-300 bg-white px-2.5 text-sm font-bold tabular-nums focus:outline-none focus:ring-2 focus:ring-ink disabled:bg-slate-100" />
+          </div>
+        </div>
+        <div class="pt-3 border-t border-slate-100">
+        <div id="custom-holidays-bar" class="space-y-2.5">
+          <p class="text-sm font-semibold">วันหยุดพิเศษ (ได้ 1.5 เท่าเหมือนวันอาทิตย์)</p>
+          <div id="custom-holidays-chips" class="flex flex-wrap items-center gap-1.5"></div>
+          <form id="form-add-holiday" class="hidden grid grid-cols-1 sm:grid-cols-12 gap-2 rounded-2xl bg-ink-50 p-3">
+            <div class="sm:col-span-4">
+              <label for="new-holiday-date" class="block text-xs font-semibold mb-1">วันที่</label>
+              <input id="new-holiday-date" type="date" required class="w-full h-10 rounded-xl border border-slate-300 bg-white px-2.5 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-ink" />
+            </div>
+            <div class="sm:col-span-5">
+              <label for="new-holiday-name" class="block text-xs font-semibold mb-1">ชื่อวันหยุด</label>
+              <input id="new-holiday-name" type="text" placeholder="เช่น วันหยุดบริษัท" class="w-full h-10 rounded-xl border border-slate-300 bg-white px-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-ink" />
+            </div>
+            <div class="sm:col-span-3 flex items-end">
+              <button type="submit" class="w-full h-10 rounded-xl bg-ink text-white text-sm font-bold">เพิ่มวันหยุด</button>
+            </div>
+          </form>
+        </div>
+        </div>
+      </div>
+
       <!-- Team management -->
-      <div id="team-management-section" class="bg-white rounded-3xl p-4 space-y-4">
+      <div id="team-management-section" data-sec="rules" class="bg-white rounded-3xl p-4 space-y-4">
         <div class="flex flex-wrap items-start justify-between gap-2">
           <div>
             <h2 class="text-lg font-bold">ทีมงานและค่าน้ำมันรายเดือน</h2>
@@ -855,8 +914,8 @@
       </div>
       <p class="mt-8 mb-2 text-base font-semibold text-slate-700">เลือกชื่อของคุณเพื่อเข้าใช้งาน</p>
       <div id="signin-list" class="space-y-2.5"></div>
-      <button type="button" data-action="signin" data-id="ADMIN_SYSTEM" class="mt-5 h-12 rounded-full bg-brand hover:bg-brand-600 text-white text-base font-bold shadow-md">เข้าสู่ระบบแอดมิน</button>
-      <p class="mt-5 text-sm text-slate-500 text-center">ลืมรหัสผ่าน? ติดต่อแอดมินให้ตั้งรหัสใหม่<br />ระบบจำการเข้าสู่ระบบไว้ในเครื่องนี้จนกว่าจะกดออกจากระบบ</p>
+      <button type="button" data-action="signin" data-id="ADMIN_SYSTEM" class="mt-5 h-12 rounded-full bg-brand hover:bg-brand-600 text-white text-base font-bold shadow-md">เข้าสู่ระบบหัวหน้างาน</button>
+      <p class="mt-5 text-sm text-slate-500 text-center">ลืมรหัสผ่าน? ติดต่อหัวหน้างานให้ตั้งรหัสใหม่<br />ระบบจำการเข้าสู่ระบบไว้ในเครื่องนี้จนกว่าจะกดออกจากระบบ</p>
     </div>
   </div>
 
@@ -896,7 +955,7 @@
       <div id="pin-dots" class="mt-6 flex gap-5" aria-hidden="true"></div>
       <p id="pin-error" class="mt-3 min-h-[20px] text-sm font-semibold text-rose-600 text-center" aria-live="assertive"></p>
       <div id="pin-keys" class="mt-4 grid grid-cols-3 gap-4 w-full max-w-[300px]"></div>
-      <p class="mt-6 text-sm text-slate-500 text-center">ลืมรหัส? ติดต่อแอดมินให้ตั้งรหัสใหม่</p>
+      <p class="mt-6 text-sm text-slate-500 text-center">ลืมรหัส? ติดต่อหัวหน้างานให้ตั้งรหัสใหม่</p>
     </div>
   </div>
 
@@ -909,6 +968,7 @@
         <p class="text-sm text-slate-500 mt-1">เลือกบัญชีที่ต้องการใช้งาน (ใช้ทดสอบระบบ)</p>
       </div>
       <div id="account-list" class="space-y-2 max-h-[55vh] overflow-y-auto"></div>
+      <button id="btn-my-avatar" type="button" class="w-full h-11 rounded-full border-2 border-slate-200 text-base font-semibold flex items-center justify-center gap-2"><i data-lucide="camera" class="w-4 h-4"></i>เปลี่ยนรูปโปรไฟล์ของฉัน</button>
       <button id="btn-change-pin" type="button" class="w-full h-11 rounded-full border-2 border-slate-200 text-base font-semibold flex items-center justify-center gap-2"><i data-lucide="key-round" class="w-4 h-4"></i>เปลี่ยน PIN ของฉัน</button>
       <button id="btn-signout" type="button" class="w-full h-11 rounded-full border-2 border-rose-200 text-rose-600 text-base font-semibold flex items-center justify-center gap-2"><i data-lucide="log-out" class="w-4 h-4"></i>ออกจากระบบ</button>
     </div>
@@ -996,7 +1056,7 @@
           <label for="assist-reason" class="block text-sm font-semibold mb-1">เหตุผลที่ขอแก้ไข <span class="text-rose-500">*</span></label>
           <textarea id="assist-reason" required rows="3" placeholder="เช่น แบตหมด / อับสัญญาณ / ลืมกดออกงาน" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-base focus:outline-none focus:ring-2 focus:ring-ink"></textarea>
         </div>
-        <p class="text-xs text-rose-600">* ตรวจสอบข้อมูลก่อนส่ง แอดมินจะเป็นผู้อนุมัติ</p>
+        <p class="text-xs text-rose-600">* ตรวจสอบข้อมูลก่อนส่ง หัวหน้างานจะเป็นผู้อนุมัติ</p>
         <div class="grid grid-cols-2 gap-2 pt-1">
           <button id="btn-cancel-assist" type="button" class="h-12 rounded-xl bg-slate-100 text-base font-semibold">ยกเลิก</button>
           <button type="submit" class="h-12 rounded-xl bg-ink text-white text-base font-bold flex items-center justify-center gap-2"><i data-lucide="send" class="w-4 h-4"></i>ส่งคำขอ</button>
@@ -1106,11 +1166,15 @@
 
       const state = {
         activeTab: 'summary',
+        adminSec: 'table',
         employees: [],
         logs: [],
         assistRequests: [],
         monthlyRates: {},
         monthlyBills: {},
+        reportPeriod: 'month',
+        adminAvatar: '',
+        avatarTarget: '',
         notices: [],
         staffCalMonth: '',
         pins: {},
@@ -1235,10 +1299,59 @@
         return out || '?';
       }
       function avatarHtml(emp, sizeCls) {
+        if (emp && emp.avatar && /^data:image\/(jpeg|png|webp);base64,/.test(emp.avatar)) {
+          return '<img src="' + emp.avatar + '" alt="" class="' + (sizeCls || 'w-9 h-9 text-sm') + ' rounded-full shrink-0 object-cover bg-slate-200">';
+        }
         let idx = state.employees.findIndex(function (e) { return e.id === emp.id; });
         if (idx < 0) idx = (Number(String(emp.id).replace(/\D/g, '')) || 1) - 1;
         return '<span class="' + (sizeCls || 'w-9 h-9 text-sm') + ' rounded-full shrink-0 flex items-center justify-center font-bold text-white" style="background:' + AVATAR_COLORS[idx % AVATAR_COLORS.length] + '">' + escapeHtml(getInitials(emp.name)) + '</span>';
       }
+      // Fill a round avatar slot with the person's photo, or their initials on a colour.
+      function paintAvatar(el, person, color) {
+        if (person && person.avatar && /^data:image\/(jpeg|png|webp);base64,/.test(person.avatar)) {
+          el.innerHTML = '<img src="' + person.avatar + '" alt="" class="w-full h-full object-cover">';
+          el.style.background = '#E2E8F0';
+        } else {
+          el.textContent = person ? (person.initials || getInitials(person.name)) : '-';
+          el.style.background = color;
+        }
+      }
+      // Square-crop a picked photo to 256 px JPEG (about 20 KB).
+      function makeAvatar(file) {
+        return new Promise(function (resolve, reject) {
+          if (!file || (file.type && !/^image\//.test(file.type))) { reject(new Error('เลือกได้เฉพาะรูปภาพ')); return; }
+          const url = URL.createObjectURL(file);
+          const img = new Image();
+          img.onload = function () {
+            const side = Math.min(img.width, img.height);
+            const c = document.createElement('canvas'); c.width = 256; c.height = 256;
+            c.getContext('2d').drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, 0, 0, 256, 256);
+            URL.revokeObjectURL(url);
+            resolve(c.toDataURL('image/jpeg', 0.82));
+          };
+          img.onerror = function () { URL.revokeObjectURL(url); reject(new Error('เปิดรูปไม่ได้ ลองเลือกรูปอื่น')); };
+          img.src = url;
+        });
+      }
+      function pickAvatarFor(userId) {
+        state.avatarTarget = userId;
+        const i = document.getElementById('avatar-input'); i.value = ''; i.click();
+      }
+      function saveAvatar(userId, dataUrl) {
+        const okMsg = dataUrl ? 'เปลี่ยนรูปโปรไฟล์แล้ว' : 'ลบรูปโปรไฟล์แล้ว';
+        const after = function () { if (!document.getElementById('member-modal').classList.contains('hidden') && userId !== ADMIN_ACCOUNT_ID) openMemberSheet(userId); };
+        if (SERVER_MODE) { srvRun('fc_set_avatar', { p_user: userId, p_image: dataUrl || null }, okMsg, after); return; }
+        if (userId === ADMIN_ACCOUNT_ID) {
+          state.adminAvatar = dataUrl || '';
+          try { if (dataUrl) window.localStorage.setItem('fieldcheck_admin_avatar_v1', dataUrl); else window.localStorage.removeItem('fieldcheck_admin_avatar_v1'); } catch (err) { /* ignore */ }
+        } else {
+          const emp = getEmployeeById(userId); if (!emp) return;
+          emp.avatar = dataUrl || '';
+          safeWriteStorage(STORAGE_KEY_EMPS, state.employees);
+        }
+        renderAll(); after(); showToast(okMsg, 'success');
+      }
+
       function firstName(name) { return String(name || '').replace(/^(นางสาว|นาง|นาย|น\.ส\.)\s*/, '').split(' ')[0]; }
 
       function getEmployeeById(empId) { return state.employees.find(function (e) { return e.id === empId; }) || null; }
@@ -1678,18 +1791,26 @@
       }
 
       function applyNavState() {
+        const isAdmin = isCurrentUserAdmin();
         ['checkin', 'summary', 'logs'].forEach(function (t) {
           const view = document.getElementById('view-' + t);
-          const btn = document.getElementById('tab-btn-' + t);
-          if (!view || !btn) return;
-          view.classList.toggle('hidden', t !== state.activeTab);
-          btn.setAttribute('aria-current', t === state.activeTab ? 'page' : 'false');
+          if (view) view.classList.toggle('hidden', t !== state.activeTab);
+        });
+        // Supervisor: ตาราง / สรุป / ประวัติ / ข้อกำหนด — three of them are sections of the summary view.
+        const current = state.activeTab === 'summary' && isAdmin ? state.adminSec : state.activeTab;
+        [['checkin', 'checkin'], ['summary', isAdmin ? 'table' : 'summary'], ['report', 'report'], ['logs', 'logs'], ['rules', 'rules']].forEach(function (pair) {
+          const btn = document.getElementById('tab-btn-' + pair[0]);
+          if (btn) btn.setAttribute('aria-current', pair[1] === current ? 'page' : 'false');
+        });
+        document.querySelectorAll('#view-summary [data-sec]').forEach(function (el) {
+          el.classList.toggle('sec-off', isAdmin && el.getAttribute('data-sec') !== state.adminSec);
         });
       }
 
-      function switchTab(tabName) {
+      function switchTab(tabName, sec) {
         if (isCurrentUserAdmin() && tabName === 'checkin') tabName = 'summary';
         state.activeTab = tabName;
+        if (sec) state.adminSec = sec;
         renderAll();
         window.scrollTo({ top: 0 });
       }
@@ -1700,29 +1821,32 @@
 
         const userSel = document.getElementById('current-user-select');
         userSel.innerHTML =
-          '<option value="' + ADMIN_ACCOUNT_ID + '">แอดมิน</option>' +
+          '<option value="' + ADMIN_ACCOUNT_ID + '">หัวหน้างาน</option>' +
           state.employees.map(function (emp) { return '<option value="' + escapeHtml(emp.id) + '">' + escapeHtml(emp.name) + '</option>'; }).join('');
         userSel.value = state.currentUserId;
 
         const avatar = document.getElementById('header-avatar');
         const selfEmp = getEmployeeById(state.currentUserId);
         if (isAdmin || !selfEmp) {
-          avatar.textContent = 'แอด';
-          avatar.style.background = '#14213D';
+          paintAvatar(avatar, { name: 'หน.', avatar: state.adminAvatar, initials: 'หน.' }, '#14213D');
         } else {
-          const idx = state.employees.indexOf(selfEmp);
-          avatar.textContent = getInitials(selfEmp.name);
-          avatar.style.background = AVATAR_COLORS[idx % AVATAR_COLORS.length];
+          paintAvatar(avatar, selfEmp, AVATAR_COLORS[state.employees.indexOf(selfEmp) % AVATAR_COLORS.length]);
         }
-        document.getElementById('header-role-badge').textContent = isAdmin ? 'แอดมิน' : 'ทีมงาน';
+        document.getElementById('header-role-badge').textContent = isAdmin ? 'หัวหน้างาน' : 'ทีมงาน';
         document.getElementById('role-permission-hint').textContent = isAdmin
           ? 'ดูยอดทุกคน อนุมัติลา และลงเวลาแทนได้'
           : 'ลงเวลาได้วันละครั้ง เห็นเฉพาะข้อมูลตัวเอง';
 
         const nav = document.getElementById('main-nav');
-        nav.className = 'flex-1 max-w-[280px] grid rounded-xl border-2 border-ink overflow-hidden divide-x-2 divide-ink ' + (isAdmin ? 'grid-cols-2' : 'grid-cols-3');
+        nav.className = 'flex-1 grid rounded-xl border-2 border-ink overflow-hidden divide-x-2 divide-ink ' + (isAdmin ? 'max-w-[320px] grid-cols-[1fr_1fr_1fr_1.35fr]' : 'max-w-[280px] grid-cols-3');
         document.getElementById('tab-btn-checkin').classList.toggle('hidden', isAdmin);
-        document.getElementById('tab-summary-label').textContent = isAdmin ? 'ทีม' : 'ค่าน้ำมัน';
+        document.getElementById('tab-btn-report').classList.toggle('hidden', !isAdmin);
+        // Four supervisor tabs need the room on small phones: drop the logo below 380 px.
+        document.getElementById('header-logo').classList.toggle('max-[379px]:hidden', isAdmin);
+        document.getElementById('tab-btn-rules').classList.toggle('hidden', !isAdmin);
+        document.getElementById('tab-btn-summary').classList.toggle('px-2', !isAdmin);
+        document.getElementById('tab-btn-summary').classList.toggle('px-1', isAdmin);
+        document.getElementById('tab-summary-label').textContent = isAdmin ? 'ตาราง' : 'ค่าน้ำมัน';
         document.getElementById('tab-logs-label').textContent = 'ประวัติ';
         if (isAdmin && state.activeTab === 'checkin') state.activeTab = 'summary';
         applyNavState();
@@ -1730,13 +1854,15 @@
         document.getElementById('admin-approvals-panel').classList.toggle('hidden', !isAdmin);
         document.getElementById('admin-totals-panel').classList.toggle('hidden', !isAdmin);
         document.getElementById('team-schedule-panel').classList.toggle('hidden', !isAdmin);
+        document.getElementById('report-panel').classList.toggle('hidden', !isAdmin);
         document.getElementById('team-attendance-panel').classList.toggle('hidden', !isAdmin);
         document.getElementById('team-management-section').classList.toggle('hidden', !isAdmin);
         document.getElementById('staff-privacy-banner').classList.toggle('hidden', isAdmin);
         document.getElementById('summary-rules-bar').classList.toggle('hidden', !isAdmin);
+        document.getElementById('admin-rules-panel').classList.toggle('hidden', !isAdmin);
         document.getElementById('admin-logs-actions').classList.toggle('hidden', !isAdmin);
         document.getElementById('logs-permission-note').textContent = isAdmin
-          ? 'แอดมินดูและลบรายการของทุกคนได้'
+          ? 'หัวหน้างานดูและลบรายการของทุกคนได้'
           : 'เฉพาะประวัติของคุณ แก้ไขหรือลบไม่ได้';
         document.getElementById('btn-load-demo-summary').classList.toggle('hidden', !isAdmin);
         document.getElementById('btn-export-csv').classList.toggle('hidden', !isAdmin);
@@ -1840,10 +1966,7 @@
           document.getElementById('staff-banner-name').innerHTML = self ? self.name.split(/\s+/).map(function (w) { return '<span class="inline-block">' + escapeHtml(w) + '</span>'; }).join(' ') : '-';
           document.getElementById('selected-emp-role').textContent = self ? self.id + ' | ' + self.role : '-';
           const coverAv = document.getElementById('cover-avatar');
-          if (self) {
-            coverAv.textContent = getInitials(self.name);
-            coverAv.style.background = AVATAR_COLORS[state.employees.indexOf(self) % AVATAR_COLORS.length];
-          }
+          if (self) paintAvatar(coverAv, self, AVATAR_COLORS[state.employees.indexOf(self) % AVATAR_COLORS.length]);
           document.getElementById('selected-emp-rate').textContent = self ? baht(getEmployeeFuelRateForMonth(self, getCurrentMonthStr())) + ' ฿/วัน' : '';
         }
       }
@@ -1923,7 +2046,7 @@
         document.getElementById('today-done-box').classList.toggle('hidden', !showDone);
         if (showDone) {
           document.getElementById('today-done-msg').textContent = todayLeave
-            ? (todayLeave.leaveStatus === 'approved' ? 'วันนี้เป็นวันลาที่อนุมัติแล้ว' : 'ส่งคำขอลาของวันนี้แล้ว รอแอดมินอนุมัติ')
+            ? (todayLeave.leaveStatus === 'approved' ? 'วันนี้เป็นวันลาที่อนุมัติแล้ว' : 'ส่งคำขอลาของวันนี้แล้ว รอหัวหน้างานอนุมัติ')
             : 'เข้างาน ' + todayIn.time.slice(0, 5) + ' น. ออกงาน ' + todayOut.time.slice(0, 5) + ' น.';
         }
         document.getElementById('duplicate-block-alert').classList.toggle('hidden', !dupReason || showDone);
@@ -2025,7 +2148,7 @@
           submitBtn.disabled = false;
           submitBtn.className = baseSubmit + 'bg-amber-500 hover:bg-amber-600 text-ink';
           submitBtnText.textContent = 'ส่งคำขอลา';
-          submitHelper.textContent = 'แอดมินจะเห็นคำขอและกดอนุมัติให้';
+          submitHelper.textContent = 'หัวหน้างานจะเห็นคำขอและกดอนุมัติให้';
         } else if (isCheckOut) {
           noteLabel.textContent = 'สรุปงานวันนี้ (ไม่บังคับ)';
           noteInput.placeholder = 'เช่น ติดตั้งเสร็จตามแผน';
@@ -2231,6 +2354,141 @@
         return { kind: 'absent', text: 'ขาด' };
       }
 
+      // ---- Supervisor report: day / week (Mon–Sun) / month, everyone or one person ----
+      function getReportRange() {
+        const val = document.getElementById('report-date').value || getTodayDateStr();
+        const d = parseDateStrToObj(val);
+        let start, end;
+        if (state.reportPeriod === 'day') { start = new Date(d); end = new Date(d); }
+        else if (state.reportPeriod === 'week') { start = new Date(d); start.setDate(d.getDate() - ((d.getDay() + 6) % 7)); end = new Date(start); end.setDate(start.getDate() + 6); }
+        else { start = new Date(d.getFullYear(), d.getMonth(), 1); end = new Date(d.getFullYear(), d.getMonth() + 1, 0); }
+        const dates = [];
+        for (const x = new Date(start); x <= end; x.setDate(x.getDate() + 1)) dates.push(getTodayDateStr(x));
+        return { start: getTodayDateStr(start), end: getTodayDateStr(end), dates: dates };
+      }
+      function computeReport() {
+        const range = getReportRange();
+        const todayStr = getTodayDateStr();
+        const counted = range.dates.filter(function (ds) { return ds <= todayStr; });
+        const pen = Math.max(0, Number(state.absentPenaltyPerDay) || 0);
+        const personVal = document.getElementById('report-person').value || 'all';
+        const people = personVal === 'all' ? state.employees.slice() : state.employees.filter(function (e) { return e.id === personVal; });
+        const agg = {};
+        people.forEach(function (e) { agg[e.id] = { emp: e, work: 0, hol: 0, late: 0, lateMin: 0, leave: 0, absent: 0, gross: 0, lateDed: 0, pen: 0, bill: 0, net: 0, days: [] }; });
+        counted.forEach(function (ds) {
+          const daily = computeDailySummary(ds);
+          daily.rows.forEach(function (r) {
+            const a = agg[r.emp.id]; if (!a) return;
+            a.days.push({ date: ds, row: r, holiday: daily.isSunday, holidayLabel: daily.holidayLabel });
+            if (r.status === 'work') { a.work += 1; if (r.isSundayWork) a.hol += 1; if (r.lateMin > 0) { a.late += 1; a.lateMin += r.lateMin; } }
+            if (r.status === 'leave') a.leave += 1;
+            else if (state.logs.some(function (l) { return l.employeeId === r.emp.id && l.date === ds && isHalfLeave(l) && l.leaveStatus === 'approved'; })) a.leave += 0.5;
+            if (r.status === 'absent') a.absent += r.penalty < pen ? 0.5 : 1;
+            a.gross += r.grossFuel; a.lateDed += r.lateDeduction; a.pen += r.penalty;
+          });
+        });
+        const isMonth = state.reportPeriod === 'month';
+        Object.keys(agg).forEach(function (k) {
+          const a = agg[k];
+          if (isMonth && counted.length) a.bill = getEmployeeBillForMonth(a.emp, range.start.slice(0, 7));
+          a.net = a.gross - a.lateDed - a.pen - a.bill;
+        });
+        const rows = people.map(function (e) { return agg[e.id]; });
+        const total = rows.reduce(function (t, a) { ['work', 'hol', 'late', 'leave', 'absent', 'gross', 'lateDed', 'pen', 'bill', 'net'].forEach(function (k) { t[k] += a[k]; }); return t; },
+          { work: 0, hol: 0, late: 0, leave: 0, absent: 0, gross: 0, lateDed: 0, pen: 0, bill: 0, net: 0 });
+        return { range: range, counted: counted, rows: rows, total: total, single: personVal !== 'all', isMonth: isMonth };
+      }
+      function rangeLabel(r) {
+        if (state.reportPeriod === 'day') return formatThaiDateFull(parseDateStrToObj(r.start));
+        if (state.reportPeriod === 'month') return formatThaiMonthYear(r.start.slice(0, 7));
+        return formatThaiDate(r.start) + ' – ' + formatThaiDate(r.end);
+      }
+      function statusPill(r) {
+        const cls = { work: r.isSundayWork ? 'bg-ink-100 text-ink' : (r.lateMin > 0 ? 'bg-orange-100 text-orange-800' : 'bg-emerald-100 text-emerald-800'), leave: 'bg-amber-100 text-amber-800', leave_pending: 'bg-amber-50 text-amber-700', absent: 'bg-rose-100 text-rose-800' }[r.status] || 'bg-slate-100 text-slate-500';
+        return '<span class="inline-flex px-2 py-0.5 rounded-md text-xs font-semibold ' + cls + '">' + escapeHtml(r.statusLabel) + '</span>';
+      }
+      function renderReport() {
+        if (!isCurrentUserAdmin()) return;
+        const sel = document.getElementById('report-person');
+        const keep = sel.value || 'all';
+        sel.innerHTML = '<option value="all">ทุกคน (' + state.employees.length + ' คน)</option>' + state.employees.map(function (e) { return '<option value="' + escapeHtml(e.id) + '">' + escapeHtml(e.name) + '</option>'; }).join('');
+        sel.value = keep === 'all' || getEmployeeById(keep) ? keep : 'all';
+        document.querySelectorAll('#report-period [data-period]').forEach(function (b) {
+          const on = b.getAttribute('data-period') === state.reportPeriod;
+          b.className = 'h-10 text-sm font-semibold ' + (on ? 'bg-ink text-white' : 'bg-white text-ink');
+          b.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        const R = computeReport();
+        state.lastReport = R;
+        document.getElementById('report-range').textContent = rangeLabel(R.range);
+        const T = R.total;
+        const kpi = function (label, value, cls) { return '<div class="rounded-xl bg-slate-50 px-3 py-2"><p class="text-xs text-slate-500">' + label + '</p><p class="text-lg font-bold tabular-nums ' + (cls || '') + '">' + value + '</p></div>'; };
+        document.getElementById('report-kpis').innerHTML =
+          kpi('วันทำงานรวม', T.work + ' วัน' + (T.hol ? ' <span class="text-xs font-semibold text-slate-500">(วันหยุด ' + T.hol + ')</span>' : '')) +
+          kpi('ค่าน้ำมันรวม', '+' + baht(T.gross) + ' ฿', 'text-emerald-700') +
+          kpi('หักรวม', '-' + baht(T.lateDed + T.pen + T.bill) + ' ฿', 'text-rose-700') +
+          kpi('ยอดสุทธิ', baht(T.net) + ' ฿', T.net < 0 ? 'text-rose-700' : 'text-ink');
+        const th = function (t, right) { return '<th class="py-2.5 px-3 text-xs font-semibold text-slate-500 ' + (right ? 'text-right' : 'text-left') + '">' + t + '</th>'; };
+        const td = function (v, cls) { return '<td class="py-2.5 px-3 tabular-nums ' + (cls || '') + '">' + v + '</td>'; };
+        const head = document.getElementById('report-head'), body = document.getElementById('report-body'), foot = document.getElementById('report-foot');
+        const money = function (n, sign, cls) { return td((n ? sign : '') + baht(n), 'text-right ' + (n ? cls : 'text-slate-300')); };
+        if (R.single) {
+          const a = R.rows[0];
+          head.innerHTML = '<tr>' + th('วันที่') + th('สถานะ') + th('เข้า–ออก') + th('ค่าน้ำมัน', 1) + th('หักสาย', 1) + th('หักขาด', 1) + th('สุทธิ', 1) + '</tr>';
+          body.innerHTML = a && a.days.length ? a.days.map(function (d) {
+            const r = d.row;
+            return '<tr>' + td(escapeHtml(formatThaiDate(d.date)), 'whitespace-nowrap' + (d.holiday ? ' text-ink font-semibold' : '')) + td(statusPill(r)) + td(escapeHtml(r.timeText), 'whitespace-nowrap') +
+              money(r.grossFuel, '+', 'text-emerald-700') + money(r.lateDeduction, '-', 'text-amber-700') + money(r.penalty, '-', 'text-rose-700') +
+              td(baht(r.net) + ' ฿', 'text-right font-bold ' + (r.net < 0 ? 'text-rose-700' : '')) + '</tr>';
+          }).join('') : '<tr><td colspan="7" class="py-6 text-center text-slate-400">ยังไม่มีวันที่ผ่านมาในช่วงนี้</td></tr>';
+          foot.innerHTML = a ? ((a.bill ? '<tr>' + td('หักค่าบิลรายเดือน', 'font-semibold') + '<td colspan="5"></td>' + td('-' + baht(a.bill) + ' ฿', 'text-right text-violet-700') + '</tr>' : '') +
+            '<tr>' + td('รวม ' + a.work + ' วันทำงาน', 'whitespace-nowrap') + td('สาย ' + a.late + ' · ลา ' + a.leave + ' · ขาด ' + a.absent, 'text-xs font-semibold whitespace-nowrap') + '<td></td>' +
+            money(a.gross, '+', 'text-emerald-700') + money(a.lateDed, '-', 'text-amber-700') + money(a.pen, '-', 'text-rose-700') + td(baht(a.net) + ' ฿', 'text-right ' + (a.net < 0 ? 'text-rose-700' : '')) + '</tr>') : '';
+        } else if (state.reportPeriod === 'day') {
+          head.innerHTML = '<tr>' + th('พนักงาน') + th('สถานะ') + th('เข้า–ออก') + th('ค่าน้ำมัน', 1) + th('หักสาย', 1) + th('หักขาด', 1) + th('สุทธิ', 1) + '</tr>';
+          body.innerHTML = R.rows.map(function (a) {
+            const d = a.days[0];
+            if (!d) return '<tr>' + td('<div class="flex items-center gap-2">' + avatarHtml(a.emp, 'w-8 h-8 text-xs') + escapeHtml(a.emp.name) + '</div>') + '<td colspan="6" class="py-2.5 px-3 text-slate-400">ยังไม่ถึงวันนี้</td></tr>';
+            const r = d.row;
+            return '<tr>' + td('<div role="button" tabindex="0" data-action="open-member" data-id="' + escapeHtml(a.emp.id) + '" class="flex items-center gap-2 cursor-pointer">' + avatarHtml(a.emp, 'w-8 h-8 text-xs') + '<span class="font-semibold">' + escapeHtml(a.emp.name) + '</span></div>') +
+              td(statusPill(r)) + td(escapeHtml(r.timeText), 'whitespace-nowrap') + money(r.grossFuel, '+', 'text-emerald-700') + money(r.lateDeduction, '-', 'text-amber-700') + money(r.penalty, '-', 'text-rose-700') +
+              td(baht(r.net) + ' ฿', 'text-right font-bold ' + (r.net < 0 ? 'text-rose-700' : '')) + '</tr>';
+          }).join('');
+          foot.innerHTML = '<tr>' + td('รวม') + td('มา ' + T.work + ' · ลา ' + T.leave + ' · ขาด ' + T.absent, 'text-xs font-semibold whitespace-nowrap') + '<td></td>' + money(T.gross, '+', 'text-emerald-700') + money(T.lateDed, '-', 'text-amber-700') + money(T.pen, '-', 'text-rose-700') + td(baht(T.net) + ' ฿', 'text-right') + '</tr>';
+        } else {
+          head.innerHTML = '<tr>' + th('พนักงาน') + th('มาทำงาน', 1) + th('สาย', 1) + th('ลา', 1) + th('ขาด', 1) + th('ค่าน้ำมัน', 1) + th('หักสาย', 1) + th('หักขาด', 1) + (R.isMonth ? th('หักบิล', 1) : '') + th('สุทธิ', 1) + '</tr>';
+          body.innerHTML = R.rows.map(function (a) {
+            return '<tr>' + td('<div role="button" tabindex="0" data-action="open-member" data-id="' + escapeHtml(a.emp.id) + '" class="flex items-center gap-2 cursor-pointer">' + avatarHtml(a.emp, 'w-8 h-8 text-xs') + '<span class="font-semibold whitespace-nowrap">' + escapeHtml(a.emp.name) + '</span></div>') +
+              td(a.work + (a.hol ? ' <span class="text-xs text-slate-500">(หยุด ' + a.hol + ')</span>' : ''), 'text-right font-semibold') +
+              td(a.late || '-', 'text-right ' + (a.late ? 'text-flame font-semibold' : 'text-slate-300')) + td(a.leave || '-', 'text-right ' + (a.leave ? 'text-amber-700 font-semibold' : 'text-slate-300')) + td(a.absent || '-', 'text-right ' + (a.absent ? 'text-rose-700 font-semibold' : 'text-slate-300')) +
+              money(a.gross, '+', 'text-emerald-700') + money(a.lateDed, '-', 'text-amber-700') + money(a.pen, '-', 'text-rose-700') + (R.isMonth ? money(a.bill, '-', 'text-violet-700') : '') +
+              td(baht(a.net) + ' ฿', 'text-right font-bold ' + (a.net < 0 ? 'text-rose-700' : '')) + '</tr>';
+          }).join('');
+          foot.innerHTML = '<tr>' + td('รวม ' + R.rows.length + ' คน') + td(T.work, 'text-right') + td(T.late, 'text-right') + td(T.leave, 'text-right') + td(T.absent, 'text-right') +
+            money(T.gross, '+', 'text-emerald-700') + money(T.lateDed, '-', 'text-amber-700') + money(T.pen, '-', 'text-rose-700') + (R.isMonth ? money(T.bill, '-', 'text-violet-700') : '') + td(baht(T.net) + ' ฿', 'text-right') + '</tr>';
+        }
+        const futureDays = R.range.dates.length - R.counted.length;
+        document.getElementById('report-note').textContent = 'นับถึงวันนี้' + (futureDays > 0 ? ' (ยังไม่รวม ' + futureDays + ' วันที่ยังไม่ถึง)' : '') +
+          (R.isMonth ? '' : ' · ค่าบิลหักรายเดือน จึงแสดงเฉพาะรายงานรายเดือน') + ' · แตะชื่อเพื่อดูข้อมูลสมาชิก';
+      }
+      function exportReport() {
+        const R = state.lastReport || computeReport();
+        const label = rangeLabel(R.range);
+        let lines;
+        if (R.single) {
+          const a = R.rows[0];
+          lines = [['พนักงาน', 'วันที่', 'สถานะ', 'เข้า-ออก', 'ค่าน้ำมัน', 'หักสาย', 'หักขาด', 'สุทธิ'].join(',')];
+          (a ? a.days : []).forEach(function (d) { lines.push(['"' + a.emp.name + '"', d.date, '"' + d.row.statusLabel + '"', '"' + d.row.timeText + '"', d.row.grossFuel, -d.row.lateDeduction, -d.row.penalty, d.row.net].join(',')); });
+          if (a && a.bill) lines.push(['"' + a.emp.name + '"', '', '"หักค่าบิลรายเดือน"', '', '', '', '', -a.bill].join(','));
+          if (a) lines.push(['"รวม"', '"' + label + '"', '"มา ' + a.work + ' วัน"', '', a.gross, -a.lateDed, -a.pen, a.net].join(','));
+        } else {
+          lines = [['รหัส', 'พนักงาน', 'ช่วงเวลา', 'มาทำงาน (วัน)', 'ทำวันหยุด (วัน)', 'สาย (ครั้ง)', 'ลา (วัน)', 'ขาด (วัน)', 'ค่าน้ำมัน', 'หักสาย', 'หักขาด', 'หักบิล', 'สุทธิ'].join(',')];
+          R.rows.forEach(function (a) { lines.push(['"' + a.emp.id + '"', '"' + a.emp.name.replace(/"/g, '""') + '"', '"' + label + '"', a.work, a.hol, a.late, a.leave, a.absent, a.gross, -a.lateDed, -a.pen, -a.bill, a.net].join(',')); });
+          lines.push(['', '"รวม"', '"' + label + '"', R.total.work, R.total.hol, R.total.late, R.total.leave, R.total.absent, R.total.gross, -R.total.lateDed, -R.total.pen, -R.total.bill, R.total.net].join(','));
+        }
+        saveCsv('fieldcheck-report-' + state.reportPeriod + '-' + R.range.start + (R.single ? '-' + R.rows[0].emp.id : '') + '.csv', lines);
+      }
+
       function renderTeamSchedule(monthVal) {
         const head = document.getElementById('team-schedule-head');
         const body = document.getElementById('team-schedule-body');
@@ -2423,7 +2681,7 @@
           else if (log.leaveStatus === 'rejected') extraPills += pill('bg-rose-100 text-rose-800', 'ไม่อนุมัติ');
           else extraPills += pill('bg-vis-100 text-ink', 'รออนุมัติ');
         }
-        if (log.byAdmin) extraPills += pill('bg-ink text-white', 'แอดมินลงแทน');
+        if (log.byAdmin) extraPills += pill('bg-ink text-white', 'หัวหน้างานลงแทน');
 
         let thumb;
         if (log.photo) {
@@ -2548,7 +2806,7 @@
           body = '<div class="space-y-2 mt-2">' + body + '</div>';
           if (isAdmin) {
             const devs = {};
-            logs.forEach(function (l) { if (l.deviceId) devs[l.byAdmin ? 'แอดมินลงแทน' : l.deviceId + (l.devicePlatform ? ' (' + l.devicePlatform + ')' : '')] = true; });
+            logs.forEach(function (l) { if (l.deviceId) devs[l.byAdmin ? 'หัวหน้างานลงแทน' : l.deviceId + (l.devicePlatform ? ' (' + l.devicePlatform + ')' : '')] = true; });
             const devKeys = Object.keys(devs);
             if (devKeys.length) body += '<p class="mt-2 text-xs text-slate-500 flex items-center gap-1 tabular-nums"><i data-lucide="smartphone" class="w-3.5 h-3.5"></i>หมายเลขเครื่อง: ' + escapeHtml(devKeys.join(', ')) + '</p>';
           }
@@ -2610,10 +2868,10 @@
         const isAdmin = pinState.id === ADMIN_ACCOUNT_ID;
         const emp = getEmployeeById(pinState.id);
         document.getElementById('pin-avatar').innerHTML = isAdmin
-          ? '<span class="w-20 h-20 rounded-full bg-ink text-white flex items-center justify-center text-2xl font-bold">แอด</span>'
+          ? '<span class="w-20 h-20 rounded-full bg-ink text-white flex items-center justify-center text-2xl font-bold">หน.</span>'
           : (emp ? avatarHtml(emp, 'w-20 h-20 text-2xl') : '');
-        document.getElementById('pin-name').textContent = isAdmin ? 'แอดมิน' : (emp ? emp.name : '');
-        document.getElementById('pin-title').textContent = pinState.mode === 'create' ? 'ตั้งรหัสแอดมิน 4 หลัก' : pinState.mode === 'confirm' ? 'ใส่รหัสเดิมอีกครั้งเพื่อยืนยัน' : 'ใส่รหัสผ่าน 4 หลัก';
+        document.getElementById('pin-name').textContent = isAdmin ? 'หัวหน้างาน' : (emp ? emp.name : '');
+        document.getElementById('pin-title').textContent = pinState.mode === 'create' ? 'ตั้งรหัสหัวหน้างาน 4 หลัก' : pinState.mode === 'confirm' ? 'ใส่รหัสเดิมอีกครั้งเพื่อยืนยัน' : 'ใส่รหัสผ่าน 4 หลัก';
         let dots = '';
         for (let i = 0; i < 4; i++) dots += '<span class="w-4 h-4 rounded-full ' + (i < pinState.entered.length ? 'bg-brand' : 'border-2 border-slate-300') + '"></span>';
         document.getElementById('pin-dots').innerHTML = dots;
@@ -2624,7 +2882,7 @@
       }
       function hasPinOrTell(id) {
         if (id === ADMIN_ACCOUNT_ID || (SERVER_MODE ? serverHasPin(id) : state.pins[id])) return true;
-        showToast('ยังไม่มีรหัสผ่านสำหรับชื่อนี้ ติดต่อแอดมินให้ตั้งรหัสก่อน', 'error');
+        showToast('ยังไม่มีรหัสผ่านสำหรับชื่อนี้ ติดต่อหัวหน้างานให้ตั้งรหัสก่อน', 'error');
         return false;
       }
       function openPin(id, onSuccess, forceCreate) {
@@ -2719,9 +2977,9 @@
             const people = state.signinUsers.filter(function (u) { return !u.is_admin; });
             document.getElementById('signin-list').innerHTML = people.map(function (u) {
               return '<button type="button" data-action="signin" data-id="' + escapeHtml(u.id) + '" class="w-full flex items-center gap-3 rounded-full bg-white border border-slate-200 shadow-sm pl-2 pr-4 py-2 text-left hover:border-brand">' +
-                avatarHtml(u, 'w-11 h-11 text-sm') + '<span class="min-w-0 flex-1"><span class="block text-base font-bold truncate">' + escapeHtml(u.name) + '</span><span class="block text-sm truncate ' + (u.has_pin ? 'text-slate-500' : 'text-rose-600') + '">' + (u.has_pin ? escapeHtml(u.role) : 'ยังไม่มีรหัส ติดต่อแอดมิน') + '</span></span>' +
+                avatarHtml(u, 'w-11 h-11 text-sm') + '<span class="min-w-0 flex-1"><span class="block text-base font-bold truncate">' + escapeHtml(u.name) + '</span><span class="block text-sm truncate ' + (u.has_pin ? 'text-slate-500' : 'text-rose-600') + '">' + (u.has_pin ? escapeHtml(u.role) : 'ยังไม่มีรหัส ติดต่อหัวหน้างาน') + '</span></span>' +
                 '<i data-lucide="chevron-right" class="w-5 h-5 text-slate-400"></i></button>';
-            }).join('') || '<p class="text-sm text-slate-500 text-center py-4">ยังไม่มีรายชื่อทีมงาน เข้าสู่ระบบแอดมินเพื่อเพิ่มคน</p>';
+            }).join('') || '<p class="text-sm text-slate-500 text-center py-4">ยังไม่มีรายชื่อทีมงาน เข้าสู่ระบบหัวหน้างานเพื่อเพิ่มคน</p>';
             refreshIcons();
           }).catch(function () {
             document.getElementById('signin-list').innerHTML = '<div class="text-center py-4 space-y-2"><p class="text-rose-600 font-semibold">เชื่อมต่อเซิร์ฟเวอร์ไม่ได้</p><p class="text-sm text-slate-500">ตรวจอินเทอร์เน็ต แล้วกดลองใหม่</p><button type="button" id="btn-retry-signin" class="h-11 px-5 rounded-full bg-ink text-white font-bold">ลองใหม่</button></div>';
@@ -2732,9 +2990,9 @@
         }
         document.getElementById('signin-list').innerHTML = state.employees.map(function (emp) {
           return '<button type="button" data-action="signin" data-id="' + escapeHtml(emp.id) + '" class="w-full flex items-center gap-3 rounded-full bg-white border border-slate-200 shadow-sm pl-2 pr-4 py-2 text-left hover:border-brand">' +
-            avatarHtml(emp, 'w-11 h-11 text-sm') + '<span class="min-w-0 flex-1"><span class="block text-base font-bold truncate">' + escapeHtml(emp.name) + '</span><span class="block text-sm truncate ' + (state.pins[emp.id] ? 'text-slate-500' : 'text-rose-600') + '">' + (state.pins[emp.id] ? escapeHtml(emp.role) : 'ยังไม่มีรหัส ติดต่อแอดมิน') + '</span></span>' +
+            avatarHtml(emp, 'w-11 h-11 text-sm') + '<span class="min-w-0 flex-1"><span class="block text-base font-bold truncate">' + escapeHtml(emp.name) + '</span><span class="block text-sm truncate ' + (state.pins[emp.id] ? 'text-slate-500' : 'text-rose-600') + '">' + (state.pins[emp.id] ? escapeHtml(emp.role) : 'ยังไม่มีรหัส ติดต่อหัวหน้างาน') + '</span></span>' +
             '<i data-lucide="chevron-right" class="w-5 h-5 text-slate-400"></i></button>';
-        }).join('') || '<p class="text-sm text-slate-500 text-center py-4">ยังไม่มีรายชื่อทีมงาน เข้าสู่ระบบแอดมินเพื่อเพิ่มคน</p>';
+        }).join('') || '<p class="text-sm text-slate-500 text-center py-4">ยังไม่มีรายชื่อทีมงาน เข้าสู่ระบบหัวหน้างานเพื่อเพิ่มคน</p>';
         document.getElementById('signin-screen').classList.remove('hidden');
         refreshIcons();
       }
@@ -2748,7 +3006,7 @@
             (active ? '<i data-lucide="check" class="w-5 h-5 text-brand"></i>' : '') + '</button>';
         };
         const people = SERVER_MODE ? (state.signinUsers || []).filter(function (u) { return !u.is_admin; }) : state.employees;
-        list.innerHTML = row(ADMIN_ACCOUNT_ID, '<span class="w-10 h-10 rounded-full bg-ink text-white flex items-center justify-center text-sm font-bold shrink-0">แอด</span>', 'แอดมิน', 'ดูทีม อนุมัติ และจัดการค่าน้ำมัน') +
+        list.innerHTML = row(ADMIN_ACCOUNT_ID, '<span class="w-10 h-10 rounded-full bg-ink text-white flex items-center justify-center text-sm font-bold shrink-0">หน.</span>', 'หัวหน้างาน', 'ดูทีม อนุมัติ และจัดการค่าน้ำมัน') +
           people.map(function (emp) { return row(emp.id, avatarHtml(emp, 'w-10 h-10 text-sm'), emp.name, emp.role); }).join('');
         if (SERVER_MODE && !(state.signinUsers || []).length) api('fc_signin_list', {}).then(function (l) { state.signinUsers = l || []; openAccountModal(); }).catch(function () { /* offline */ });
         document.getElementById('btn-change-pin').classList.toggle('hidden', !isCurrentUserAdmin());
@@ -2798,7 +3056,10 @@
         empLogs.forEach(function (l) { if (l.type === 'in' && l.date.startsWith(monthVal) && calculateLateInfo(l.time, l.employeeId, l.date).lateMin > 0) lateCount += 1; });
         const info = function (label, value) { return '<p class="text-base"><span class="text-slate-500">' + label + ' : </span><span class="font-semibold">' + value + '</span></p>'; };
         document.getElementById('member-body').innerHTML =
-          '<div class="flex justify-center pt-1">' + avatarHtml(emp, 'w-24 h-24 text-3xl') + '</div>' +
+          '<div class="flex flex-col items-center gap-2 pt-1">' + avatarHtml(emp, 'w-24 h-24 text-3xl') +
+            '<div class="flex gap-2"><button type="button" data-action="change-avatar" data-id="' + escapeHtml(emp.id) + '" class="h-9 px-4 rounded-full bg-slate-100 text-sm font-semibold flex items-center gap-1.5"><i data-lucide="camera" class="w-4 h-4"></i>เปลี่ยนรูป</button>' +
+            (emp.avatar ? '<button type="button" data-action="remove-avatar" data-id="' + escapeHtml(emp.id) + '" class="h-9 px-4 rounded-full text-sm font-semibold text-rose-600">ลบรูป</button>' : '') + '</div>' +
+          '</div>' +
           '<div class="space-y-1.5">' +
             '<p class="text-xl font-bold">' + escapeHtml(emp.name) + '</p>' +
             info('ตำแหน่ง', escapeHtml(emp.role || '-')) +
@@ -3004,14 +3265,14 @@
             return '<span class="text-slate-600">' + label + '</span><span class="text-right text-slate-500">' + Math.round(pct * 100) + '%</span><span class="text-right font-semibold text-flame">-' + baht(Math.round(rate * pct)) + ' ฿</span>';
           }).join('') + '</div>';
         const rules = [
-          ['fuel', 'ค่าน้ำมันรายวัน', 'วันทำงานจันทร์–เสาร์ ที่ลงเวลาเข้างาน ได้วันละ ' + amt(rate) + (isAdmin ? ' (แอดมินกำหนดอัตราแยกรายคนและรายเดือนได้)' : '') + ' นับจากเวลาเข้างานเท่านั้น'],
-          ['sun', 'มาทำงานวันหยุด ได้ 1.5 เท่า', 'วันอาทิตย์และวันหยุดพิเศษที่แอดมินประกาศ ถ้ามาทำงานได้ ' + amt(hol) + ' ถ้าไม่มาไม่ถูกหักเงิน'],
+          ['fuel', 'ค่าน้ำมันรายวัน', 'วันทำงานจันทร์–เสาร์ ที่ลงเวลาเข้างาน ได้วันละ ' + amt(rate) + (isAdmin ? ' (หัวหน้างานกำหนดอัตราแยกรายคนและรายเดือนได้)' : '') + ' นับจากเวลาเข้างานเท่านั้น'],
+          ['sun', 'มาทำงานวันหยุด ได้ 1.5 เท่า', 'วันอาทิตย์และวันหยุดพิเศษที่หัวหน้างานประกาศ ถ้ามาทำงานได้ ' + amt(hol) + ' ถ้าไม่มาไม่ถูกหักเงิน'],
           ['alarm-clock', 'มาสาย หักเป็นสัดส่วนของค่าน้ำมันวันนั้น', 'เริ่มงาน 08:00 น. (ลาครึ่งเช้าเริ่ม 13:00 น.) ยอดหักไม่เกินค่าน้ำมันของวันนั้น วันหยุดคิดจาก ' + baht(hol) + ' ฿ ลาครึ่งวันคิดจาก ' + baht(half) + ' ฿' + tiers],
           ['user-x', 'ขาดงาน', 'วันทำงานที่ไม่ลงเวลาเข้างานและไม่มีใบลา ไม่ได้ค่าน้ำมัน และถูกหัก ' + amt(pen) + ' ต่อวัน'],
-          ['calendar-off', 'ลาเต็มวัน', 'ไม่ได้ค่าน้ำมันวันนั้น แต่ไม่ถูกหักขาดงาน (ระหว่างรออนุมัติก็ยังไม่ถูกหัก) ถ้าแอดมินไม่อนุมัติ และไม่ได้มาทำงาน จะนับเป็นขาดงาน'],
+          ['calendar-off', 'ลาเต็มวัน', 'ไม่ได้ค่าน้ำมันวันนั้น แต่ไม่ถูกหักขาดงาน (ระหว่างรออนุมัติก็ยังไม่ถูกหัก) ถ้าหัวหน้างานไม่อนุมัติ และไม่ได้มาทำงาน จะนับเป็นขาดงาน'],
           ['clock-4', 'ลาครึ่งวัน', 'มาทำงานอีกครึ่งวันได้ค่าน้ำมัน ' + amt(half) + ' ถ้าไม่มาเลยหักขาดงานครึ่งเดียว ' + amt(Math.round(pen / 2))],
-          ['life-buoy', 'ลืมลงเวลา หรือลงเวลาไม่ได้', 'ไม่ลงเวลาเข้างานจะนับเป็นขาด ให้กด "ขอแก้ไขเวลา" ภายในวันนั้น เมื่อแอดมินอนุมัติ ระบบคิดเงินใหม่ตามเวลาที่ขอ ส่วนการไม่ลงเวลาออกงานไม่ถูกหักเงิน แต่ควรลงทุกวัน'],
-          ['receipt', 'หักค่าบิลรายเดือน', self ? (bill ? 'เดือนนี้คุณถูกหักค่าบิล ' + amt(bill) + ' หักครั้งเดียวต่อเดือน' : 'เดือนนี้คุณไม่ถูกหักค่าบิล') : 'หักเดือนละ ' + amt(DEFAULT_BILL) + ' เฉพาะคนที่แอดมินติ๊ก "หักบิล" หักครั้งเดียวต่อเดือน'],
+          ['life-buoy', 'ลืมลงเวลา หรือลงเวลาไม่ได้', 'ไม่ลงเวลาเข้างานจะนับเป็นขาด ให้กด "ขอแก้ไขเวลา" ภายในวันนั้น เมื่อหัวหน้างานอนุมัติ ระบบคิดเงินใหม่ตามเวลาที่ขอ ส่วนการไม่ลงเวลาออกงานไม่ถูกหักเงิน แต่ควรลงทุกวัน'],
+          ['receipt', 'หักค่าบิลรายเดือน', self ? (bill ? 'เดือนนี้คุณถูกหักค่าบิล ' + amt(bill) + ' หักครั้งเดียวต่อเดือน' : 'เดือนนี้คุณไม่ถูกหักค่าบิล') : 'หักเดือนละ ' + amt(DEFAULT_BILL) + ' เฉพาะคนที่หัวหน้างานติ๊ก "หักบิล" หักครั้งเดียวต่อเดือน'],
           ['equal', 'ยอดสุทธิรายเดือน', 'ค่าน้ำมันรวม − หักมาสาย − หักขาดงาน − ค่าบิล นับวันขาดงานตั้งแต่วันที่ 1 ถึงวันนี้ ยอดจะเปลี่ยนทุกวันจนถึงสิ้นเดือน']
         ];
         list.innerHTML = rules.map(function (r, i) {
@@ -3055,6 +3316,7 @@
         renderWorkCalendar(monthVal, dateVal);
         renderFuelRules(monthVal);
         if (isAdmin) {
+          renderReport();
           renderTeamSchedule(monthVal);
           renderTeamAttendance(monthVal, summary);
         }
@@ -3310,7 +3572,7 @@
         noteInput.value = '';
         state.checkinType = getSmartCheckinType(emp.id);
         renderAll();
-        showToast('ส่งคำขอ' + category + (info.span !== 'full' ? LEAVE_SPAN_LABEL[info.span] : ' ' + created + ' วัน') + 'แล้ว' + (skipped ? ' (ข้าม ' + skipped + ' วันที่บันทึกไว้แล้ว)' : '') + ' รอแอดมินอนุมัติ', 'amber');
+        showToast('ส่งคำขอ' + category + (info.span !== 'full' ? LEAVE_SPAN_LABEL[info.span] : ' ' + created + ' วัน') + 'แล้ว' + (skipped ? ' (ข้าม ' + skipped + ' วันที่บันทึกไว้แล้ว)' : '') + ' รอหัวหน้างานอนุมัติ', 'amber');
       }
 
       // One phone may record for only one name per day (admin entries excluded)
@@ -3395,7 +3657,7 @@
         void hero.offsetWidth;
         hero.classList.add('highlight-saved');
         if (isLeave) {
-          showToast('ส่งคำขอ' + newLog.leaveCategory + 'แล้ว รอแอดมินอนุมัติ', 'amber');
+          showToast('ส่งคำขอ' + newLog.leaveCategory + 'แล้ว รอหัวหน้างานอนุมัติ', 'amber');
         } else if (newLog.type === 'out') {
           showToast('ออกงานแล้ว ' + newLog.time.slice(0, 5) + ' น.', 'info');
         } else {
@@ -3427,7 +3689,7 @@
           { empIdx: 1, date: d(0), type: 'in', time: '07:59:12', note: 'ติดตั้งอุปกรณ์', loc: SIM_LOCATIONS.chonburi },
           { empIdx: 1, date: d(1), type: 'in', time: '09:15:00', note: 'ยางรถรั่ว', loc: SIM_LOCATIONS.chonburi },
           { empIdx: 1, date: d(2), type: 'leave', leaveCategory: 'ลาป่วย', leaveStatus: 'approved', time: '07:45:00', note: 'มีไข้', loc: null },
-          { empIdx: 1, date: d(4), type: 'in', time: '08:00:00', note: 'โทรศัพท์เสีย แอดมินลงแทน', loc: null, byAdmin: true },
+          { empIdx: 1, date: d(4), type: 'in', time: '08:00:00', note: 'โทรศัพท์เสีย หัวหน้างานลงแทน', loc: null, byAdmin: true },
           { empIdx: 2, date: d(0), type: 'in', time: '07:55:19', note: 'เข้าพบลูกค้า กทม.', loc: SIM_LOCATIONS.bkk },
           { empIdx: 2, date: d(1), type: 'in', time: '10:15:00', note: 'รอเอกสารจากสำนักงาน', loc: SIM_LOCATIONS.bkk },
           { empIdx: 2, date: d(2), type: 'in', time: '07:58:10', note: 'ติดตามงานส่งมอบ', loc: SIM_LOCATIONS.chonburi },
@@ -3480,14 +3742,17 @@
             r.grossFuel, -r.lateDeduction, -r.penalty, -r.bill, r.netPayout
           ].join(','));
         });
-        const blob = new Blob(['﻿' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+        saveCsv('fuel-summary-' + (monthVal || 'all') + '.csv', lines);
+      }
+
+      function saveCsv(filename, lines) {
+        const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
-        a.href = url;
-        a.download = 'fuel-summary-' + (monthVal || 'all') + '.csv';
+        a.href = url; a.download = filename;
         document.body.appendChild(a); a.click(); a.remove();
         URL.revokeObjectURL(url);
-        showToast('ดาวน์โหลด CSV แล้ว', 'success');
+        showToast('ดาวน์โหลด ' + filename + ' แล้ว', 'success');
       }
 
       function closeOnBackdrop(id) {
@@ -3496,12 +3761,24 @@
 
       function bindEvents() {
         document.getElementById('tab-btn-checkin').addEventListener('click', function () { switchTab('checkin'); });
-        document.getElementById('tab-btn-summary').addEventListener('click', function () { switchTab('summary'); });
+        document.getElementById('tab-btn-summary').addEventListener('click', function () { switchTab('summary', 'table'); });
+        document.getElementById('tab-btn-report').addEventListener('click', function () { switchTab('summary', 'report'); });
+        document.getElementById('tab-btn-rules').addEventListener('click', function () { switchTab('summary', 'rules'); });
         document.getElementById('tab-btn-logs').addEventListener('click', function () { switchTab('logs'); });
         document.getElementById('btn-go-logs').addEventListener('click', function () { switchTab('logs'); });
         document.getElementById('btn-go-summary').addEventListener('click', function () { switchTab('summary'); });
         document.getElementById('punch-btn').addEventListener('click', handlePunchClick);
         document.getElementById('header-avatar-btn').addEventListener('click', openAccountModal);
+        document.getElementById('cover-avatar-btn').addEventListener('click', function () { pickAvatarFor(state.currentUserId); });
+        document.getElementById('btn-my-avatar').addEventListener('click', function () {
+          document.getElementById('account-modal').classList.add('hidden');
+          pickAvatarFor(state.currentUserId);
+        });
+        document.getElementById('avatar-input').addEventListener('change', function (e) {
+          const file = e.target.files && e.target.files[0];
+          if (!file || !state.avatarTarget) return;
+          makeAvatar(file).then(function (dataUrl) { saveAvatar(state.avatarTarget, dataUrl); }, function (err) { showToast(err.message, 'error'); });
+        });
         buildPinKeys();
         document.getElementById('pin-keys').addEventListener('click', function (e) {
           const k = e.target.closest('[data-pin]');
@@ -3571,7 +3848,7 @@
           state.staffSelectedCalDate = '';
           if (isCurrentUserAdmin()) {
             state.activeTab = 'summary';
-            showToast('ใช้งานในฐานะแอดมิน', 'info');
+            showToast('ใช้งานในฐานะหัวหน้างาน', 'info');
           } else {
             state.activeTab = 'checkin';
             state.checkinType = getSmartCheckinType(state.currentUserId);
@@ -3610,13 +3887,13 @@
           }
           state.logs.unshift({
             id: 'LOG-' + Date.now(), employeeId: emp.id, employeeName: emp.name, type: type, leaveCategory: '', leaveStatus: '',
-            date: dateVal, time: timeVal + ':00', note: 'แอดมินลงแทน: ' + reasonVal, byAdmin: true,
+            date: dateVal, time: timeVal + ':00', note: 'หัวหน้างานลงแทน: ' + reasonVal, byAdmin: true,
             deviceId: 'ADMIN-' + state.deviceId, devicePlatform: state.devicePlatform, gps: null, photo: ''
           });
           state.lastSavedEmpId = emp.id;
           safeWriteStorage(STORAGE_KEY_LOGS, state.logs);
           document.getElementById('admin-proxy-modal').classList.add('hidden');
-          addNotice(emp.id, 'info', 'แอดมินลง' + (type === 'out' ? 'เวลาออก' : 'เวลาเข้า') + 'ให้ ' + formatThaiDate(dateVal) + ' ' + timeVal + ' น. (' + reasonVal + ')');
+          addNotice(emp.id, 'info', 'หัวหน้างานลง' + (type === 'out' ? 'เวลาออก' : 'เวลาเข้า') + 'ให้ ' + formatThaiDate(dateVal) + ' ' + timeVal + ' น. (' + reasonVal + ')');
           renderAll();
           showToast('ลงเวลาแทน ' + emp.name + ' แล้ว', 'success');
         });
@@ -3649,7 +3926,7 @@
           if (inT && outT && outT <= inT) { showToast('เวลาออกงานต้องหลังเวลาเข้างาน', 'error'); return; }
           if (SERVER_MODE) {
             srvRun('fc_request_correction', { p_date: document.getElementById('assist-date').value || getTodayDateStr(), p_in: inT, p_out: outT, p_place: placeVal, p_reason: reasonVal },
-              'ส่งคำขอแล้ว แอดมินจะลงเวลาให้หลังตรวจสอบ', function () { document.getElementById('assist-modal').classList.add('hidden'); });
+              'ส่งคำขอแล้ว หัวหน้างานจะลงเวลาให้หลังตรวจสอบ', function () { document.getElementById('assist-modal').classList.add('hidden'); });
             return;
           }
           state.assistRequests.unshift({
@@ -3660,7 +3937,7 @@
           safeWriteStorage(STORAGE_KEY_REQS, state.assistRequests);
           document.getElementById('assist-modal').classList.add('hidden');
           renderAll();
-          showToast('ส่งคำขอแล้ว แอดมินจะลงเวลาให้หลังตรวจสอบ', 'success');
+          showToast('ส่งคำขอแล้ว หัวหน้างานจะลงเวลาให้หลังตรวจสอบ', 'success');
         });
 
         ['in', 'out', 'leave'].forEach(function (t) {
@@ -3794,6 +4071,24 @@
         document.getElementById('btn-load-demo').addEventListener('click', loadDemoData);
         document.getElementById('btn-load-demo-summary').addEventListener('click', loadDemoData);
         document.getElementById('btn-export-csv').addEventListener('click', exportCsv);
+        document.getElementById('btn-report-csv').addEventListener('click', exportReport);
+        document.querySelectorAll('#report-period [data-period]').forEach(function (b) {
+          b.addEventListener('click', function () { state.reportPeriod = b.getAttribute('data-period'); renderReport(); refreshIcons(); });
+        });
+        document.querySelectorAll('[data-report-step]').forEach(function (b) {
+          b.addEventListener('click', function () {
+            const el = document.getElementById('report-date');
+            const d = parseDateStrToObj(el.value || getTodayDateStr());
+            const step = Number(b.getAttribute('data-report-step'));
+            if (state.reportPeriod === 'day') d.setDate(d.getDate() + step);
+            else if (state.reportPeriod === 'week') d.setDate(d.getDate() + 7 * step);
+            else d.setMonth(d.getMonth() + step, 1);
+            el.value = getTodayDateStr(d);
+            renderReport(); refreshIcons();
+          });
+        });
+        document.getElementById('report-date').addEventListener('change', function () { renderReport(); refreshIcons(); });
+        document.getElementById('report-person').addEventListener('change', function () { renderReport(); refreshIcons(); });
 
         document.getElementById('btn-clear-logs').addEventListener('click', function () {
           if (!isCurrentUserAdmin()) return;
@@ -3857,7 +4152,13 @@
             const dStr = btn.getAttribute('data-date');
             document.getElementById('summary-date').value = dStr;
             document.getElementById('new-holiday-date').value = dStr;
-            renderSummaryTab();
+            if (isCurrentUserAdmin() && state.adminSec !== 'report') {
+              state.adminSec = 'report';
+              renderAll();
+              document.getElementById('daily-table-panel').scrollIntoView({ block: 'start' });
+            } else {
+              renderSummaryTab();
+            }
             refreshIcons();
           } else if (action === 'delete-holiday') {
             if (!isCurrentUserAdmin()) return;
@@ -3898,7 +4199,7 @@
               state.logs.unshift({
                 id: 'LOG-' + Date.now() + '-' + i, employeeId: req.employeeId, employeeName: empName,
                 type: t.type, leaveCategory: '', leaveStatus: '', date: req.date, time: t.time + ':00',
-                note: 'แอดมินอนุมัติคำขอแก้ไขเวลา' + (req.place ? ' ที่ ' + req.place : '') + ': ' + req.reason, byAdmin: true,
+                note: 'หัวหน้างานอนุมัติคำขอแก้ไขเวลา' + (req.place ? ' ที่ ' + req.place : '') + ': ' + req.reason, byAdmin: true,
                 deviceId: 'ADMIN-' + state.deviceId, devicePlatform: state.devicePlatform, gps: null, photo: ''
               });
               made += 1;
@@ -3918,7 +4219,7 @@
             if (SERVER_MODE) { srvRun('fc_admin_decide_request', { p_id: id, p_approve: false }, 'ปฏิเสธคำขอแล้ว', null, 'info'); return; }
             state.assistRequests = state.assistRequests.filter(function (r) { return r.id !== id; });
             safeWriteStorage(STORAGE_KEY_REQS, state.assistRequests);
-            if (dreq) addNotice(dreq.employeeId, 'no', 'ไม่อนุมัติคำขอแก้ไขเวลา ' + formatThaiDate(dreq.date) + ' ติดต่อแอดมินหากมีข้อสงสัย');
+            if (dreq) addNotice(dreq.employeeId, 'no', 'ไม่อนุมัติคำขอแก้ไขเวลา ' + formatThaiDate(dreq.date) + ' ติดต่อหัวหน้างานหากมีข้อสงสัย');
             renderAll();
             showToast('ปฏิเสธคำขอแล้ว', 'info');
           } else if (action === 'cancel-leave') {
@@ -3994,6 +4295,12 @@
               openMemberSheet(id);
               showToast('ตั้งรหัสของ ' + (who ? firstName(who.name) : '') + ' แล้ว แจ้งรหัสให้พนักงานโดยตรง', 'success');
             });
+          } else if (action === 'change-avatar') {
+            if (!isCurrentUserAdmin() && id !== state.currentUserId) return;
+            pickAvatarFor(id);
+          } else if (action === 'remove-avatar') {
+            if (!isCurrentUserAdmin() && id !== state.currentUserId) return;
+            saveAvatar(id, '');
           } else if (action === 'reset-pin') {
             if (!isCurrentUserAdmin()) return;
             delete state.pins[id]; savePins();
@@ -4096,9 +4403,9 @@
       const SRV_ERRORS = {
         NETWORK: 'ต่ออินเทอร์เน็ตไม่ได้ ลองใหม่อีกครั้ง',
         SESSION_EXPIRED: 'หมดเวลาเข้าสู่ระบบ กรุณาเข้าสู่ระบบใหม่',
-        NOT_ADMIN: 'เฉพาะแอดมินเท่านั้น',
+        NOT_ADMIN: 'เฉพาะหัวหน้างานเท่านั้น',
         BAD_PIN: 'รหัสไม่ถูกต้อง ลองใหม่อีกครั้ง',
-        NO_PIN: 'ยังไม่มีรหัสผ่านสำหรับชื่อนี้ ติดต่อแอดมินให้ตั้งรหัสก่อน',
+        NO_PIN: 'ยังไม่มีรหัสผ่านสำหรับชื่อนี้ ติดต่อหัวหน้างานให้ตั้งรหัสก่อน',
         NO_USER: 'ไม่พบชื่อนี้ในระบบ',
         PHOTO_REQUIRED: 'ต้องถ่ายรูปพร้อมพิกัดก่อนเข้างาน',
         NEED_CHECKIN: 'วันนี้ยังไม่ได้ลงเวลาเข้างาน',
@@ -4110,7 +4417,9 @@
         FUTURE_DATE: 'ขอแก้ไขเวลาล่วงหน้าไม่ได้',
         NOT_FOUND: 'ไม่พบรายการนี้แล้ว อาจถูกแก้ไขไปก่อนหน้า',
         NAME_REQUIRED: 'ชื่อต้องไม่ว่าง',
-        BAD_PIN_FORMAT: 'รหัสต้องเป็นตัวเลข 4 หลัก'
+        BAD_PIN_FORMAT: 'รหัสต้องเป็นตัวเลข 4 หลัก',
+        NOT_ALLOWED: 'เปลี่ยนได้เฉพาะรูปของตัวเอง',
+        BAD_IMAGE: 'รูปไม่ถูกต้องหรือใหญ่เกินไป'
       };
       function readToken() { try { return window.localStorage.getItem(TOKEN_KEY) || ''; } catch (err) { return ''; } }
       function writeToken(t) { try { if (t) window.localStorage.setItem(TOKEN_KEY, t); else window.localStorage.removeItem(TOKEN_KEY); } catch (err) { /* ignore */ } }
@@ -4156,9 +4465,10 @@
       }
       function mapServerState(d) {
         state.srvMe = d.me;
+        state.adminAvatar = d.me.is_admin ? (d.me.avatar || '') : '';
         state.currentUserId = d.me.id;
         state.employees = (d.users || []).map(function (u) {
-          return { id: u.id, name: u.name, role: u.role, phone: u.phone || '', fuelRate: Number(u.base_rate) || 0, billAmount: Number(u.bill_default) || 0 };
+          return { id: u.id, name: u.name, role: u.role, phone: u.phone || '', fuelRate: Number(u.base_rate) || 0, billAmount: Number(u.bill_default) || 0, avatar: u.avatar || '' };
         });
         state.pins = {};
         (d.users || []).forEach(function (u) { if (u.has_pin) state.pins[u.id] = true; });
@@ -4246,7 +4556,7 @@
           p_category: category, p_span: info.span || 'full', p_dates: info.dates, p_note: reason,
           p_attachment: state.leaveAttachment || null, p_device: state.deviceId, p_platform: state.devicePlatform
         }, function (res) {
-          return 'ส่งคำขอ' + category + (info.span !== 'full' ? LEAVE_SPAN_LABEL[info.span] : ' ' + res.created + ' วัน') + 'แล้ว' + (res.skipped ? ' (ข้าม ' + res.skipped + ' วันที่บันทึกไว้แล้ว)' : '') + ' รอแอดมินอนุมัติ';
+          return 'ส่งคำขอ' + category + (info.span !== 'full' ? LEAVE_SPAN_LABEL[info.span] : ' ' + res.created + ' วัน') + 'แล้ว' + (res.skipped ? ' (ข้าม ' + res.skipped + ' วันที่บันทึกไว้แล้ว)' : '') + ' รอหัวหน้างานอนุมัติ';
         }, function () {
           state.leaveAttachment = null;
           document.getElementById('checkin-note').value = '';
@@ -4308,6 +4618,7 @@
         state.monthlyBills = safeReadObjectStorage(STORAGE_KEY_BILLS, {});
         state.pins = safeReadObjectStorage(STORAGE_KEY_PINS, {});
         state.notices = safeReadStorage(STORAGE_KEY_NOTICES, []);
+        try { state.adminAvatar = window.localStorage.getItem('fieldcheck_admin_avatar_v1') || ''; } catch (err) { state.adminAvatar = ''; }
         try {
           if (!window.localStorage.getItem(STORAGE_KEY_MIGRATE_120)) {
             state.employees.forEach(function (e) { if (Number(e.fuelRate) === 200) e.fuelRate = 120; });
@@ -4335,6 +4646,7 @@
         setLogFilterMonth(currentMonth);
         document.getElementById('summary-month').value = currentMonth;
         document.getElementById('summary-date').value = todayStr;
+        document.getElementById('report-date').value = todayStr;
         document.getElementById('leave-date').value = todayStr;
         document.getElementById('leave-date-end').value = todayStr;
         document.getElementById('proxy-date').value = todayStr;
