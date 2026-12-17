@@ -199,6 +199,11 @@
         </div>
       </div>
 
+      <div id="track-notice" class="hidden flex items-center gap-2.5 rounded-2xl bg-sky-50 border border-sky-200 px-4 py-2.5 text-sm text-sky-900">
+        <i data-lucide="map-pinned" class="w-5 h-5 text-brand shrink-0"></i>
+        <span class="flex-1 leading-snug">หัวหน้างานเห็นตำแหน่งล่าสุดและแบตเตอรี่ของคุณตลอดเวลา ผ่านแอป OwnTracks ที่คุณติดตั้งไว้</span>
+      </div>
+
       <!-- Today status -->
       <div id="staff-hero" class="bg-white rounded-3xl px-4 py-3 shadow-sm space-y-2.5">
         <div class="grid grid-cols-2 divide-x divide-slate-100 text-center">
@@ -513,38 +518,9 @@
           </div>
           <button id="btn-finder-refresh" type="button" class="h-10 px-3 rounded-xl border border-slate-200 text-sm font-semibold flex items-center gap-1.5 shrink-0"><i data-lucide="refresh-cw" class="w-4 h-4"></i>รีเฟรช</button>
         </div>
-        <div class="rounded-2xl bg-sky-50 border border-sky-200 p-3 space-y-2.5">
-          <div class="flex items-start gap-2.5">
-            <span class="w-10 h-10 rounded-xl bg-white flex items-center justify-center shrink-0"><i data-lucide="map-pinned" class="w-5 h-5 text-brand"></i></span>
-            <div class="min-w-0">
-              <p class="font-bold leading-snug">ตำแหน่งตลอดเวลา + แบตเตอรี่ ผ่าน Google Maps</p>
-              <p class="text-xs text-slate-600 leading-relaxed">ทีมงานที่แชร์ตำแหน่งให้บัญชี Google ของหัวหน้างานไว้ จะเห็นตำแหน่งปัจจุบันและแบตเหลือทันที แม้ไม่ได้เปิดแอป FieldCheck</p>
-            </div>
-          </div>
-          <div class="flex flex-wrap gap-2">
-            <a href="https://www.google.com/maps/@?api=1&amp;map_action=map" target="_blank" rel="noopener" class="h-10 px-3 rounded-xl bg-ink text-white text-sm font-semibold flex items-center gap-1.5"><i data-lucide="external-link" class="w-4 h-4 text-vis"></i>เปิด Google Maps</a>
-            <button id="btn-gmaps-howto" type="button" aria-expanded="false" class="h-10 px-3 rounded-xl bg-white border border-slate-200 text-sm font-semibold flex items-center gap-1.5"><i data-lucide="list-checks" class="w-4 h-4"></i>วิธีตั้งค่า</button>
-          </div>
-          <div id="gmaps-howto" class="hidden text-sm leading-relaxed space-y-2">
-            <p class="font-bold">ทีมงานทำครั้งเดียวบนโทรศัพท์ของตัวเอง</p>
-            <ol class="list-decimal pl-5 space-y-0.5">
-              <li>เปิดแอป Google Maps แตะรูปโปรไฟล์มุมขวาบน</li>
-              <li>แตะ <b>การแชร์ตำแหน่ง</b> → <b>แชร์ตำแหน่ง</b> (หรือ แชร์ใหม่)</li>
-              <li>เลือกระยะเวลา <b>จนกว่าคุณจะปิด</b></li>
-              <li>เลือกชื่อหรืออีเมล Google ของหัวหน้างาน แล้วแตะ <b>แชร์</b></li>
-              <li>iPhone เพิ่ม: การตั้งค่า → Google Maps → ตำแหน่ง → <b>ตลอดเวลา</b> และเปิด <b>รีเฟรชแอปเบื้องหลัง</b></li>
-            </ol>
-            <p class="font-bold">หัวหน้างานดูตำแหน่ง</p>
-            <ol class="list-decimal pl-5 space-y-0.5">
-              <li>กด <b>เปิด Google Maps</b> (ใช้บัญชี Google ที่ทีมงานแชร์ให้)</li>
-              <li>แตะรูปโปรไฟล์ → <b>การแชร์ตำแหน่ง</b> → แตะชื่อทีมงาน</li>
-              <li>จะเห็นตำแหน่งปัจจุบัน เวลาที่อัปเดต และแบตเตอรี่ที่เหลือ กด <b>เส้นทาง</b> เพื่อนำทางไปหา</li>
-            </ol>
-            <p class="text-xs text-slate-500">ควรมีความยินยอมเป็นลายลักษณ์อักษรจากทีมงาน เพราะการแชร์แบบนี้ส่งตำแหน่งตลอด รวมถึงนอกเวลางาน ทีมงานปิดการแชร์ได้เองทุกเมื่อ</p>
-          </div>
-        </div>
+        <p class="text-xs text-slate-600 rounded-xl bg-sky-50 border border-sky-200 px-3 py-2 leading-relaxed"><b>ติดตามตลอดเวลา:</b> คนที่มีป้าย <span class="font-semibold text-brand">ติดตามตลอด</span> ส่งตำแหน่งและแบตผ่านแอป OwnTracks ดูได้แม้ไม่ได้ลงเวลาหรือปิดแอป FieldCheck เปิดได้ที่ข้อมูลสมาชิกของแต่ละคน</p>
         <div id="phone-finder-list" class="space-y-2"></div>
-        <p class="text-xs text-slate-500 leading-relaxed">กดค้นหาแล้วเห็นตำแหน่งทันที จากพิกัด GPS ล่าสุดของเครื่อง หรือพิกัดตอนลงเวลาเข้า พร้อมกันนั้นระบบขอพิกัดใหม่จากเครื่อง ถ้าแอปเปิดอยู่จะอัปเดตเองภายในไม่กี่วินาที ทีมงานไม่ต้องกดอะไร ค้นหาได้ตั้งแต่ลงเวลาเข้าจนถึงลงเวลาออก</p>
+        <p class="text-xs text-slate-500 leading-relaxed">กดค้นหาแล้วเห็นตำแหน่งทันที จากพิกัดล่าสุดที่มี (OwnTracks, GPS จากแอป หรือพิกัดตอนลงเวลาเข้า) คนที่ยังไม่ได้เปิดติดตามตลอด ค้นหาได้เฉพาะระหว่างลงเวลาเข้าถึงลงเวลาออก และพิกัดจะอัปเดตเมื่อแอป FieldCheck เปิดอยู่</p>
       </div>
 
       <!-- Approvals -->
@@ -1245,6 +1221,8 @@
         monthlyBills: {},
         reportPeriod: 'month',
         liveLocs: [],
+        trackLinks: {},
+        demoTracks: {},
         locating: {},
         finderMapId: '',
         demoLocs: {},
@@ -1495,6 +1473,9 @@
           isOnShift(state.currentUserId) && !document.hidden && Boolean(navigator.geolocation);
       }
       function syncLiveLocation() {
+        const meEmp = getEmployeeById(state.currentUserId);
+        const trackedMe = !isCurrentUserAdmin() && (SERVER_MODE ? Boolean(state.srvMe && state.srvMe.tracked) : Boolean(meEmp && meEmp.tracked));
+        document.getElementById('track-notice').classList.toggle('hidden', !trackedMe);
         const on = shouldShareLocation();
         if (on && LIVE.pingTimer === null) {
           if (navigator.getBattery) navigator.getBattery().then(function (b) { LIVE.battery = Math.round(b.level * 100); b.addEventListener('levelchange', function () { LIVE.battery = Math.round(b.level * 100); }); }).catch(function () {});
@@ -1524,7 +1505,9 @@
           state.liveLocs = state.employees.map(function (e, i) {
             const on = isOnShift(e.id);
             const d = on ? state.demoLocs[e.id] : null;
-            return { id: e.id, on_shift: on, lat: d ? d.lat : null, lng: d ? d.lng : null, acc: d ? d.acc : null, battery: d ? d.battery : null, age_sec: d ? Math.round((now - d.at) / 1000) : null, at: d ? new Date(d.at).toISOString() : null };
+            const tr = e.tracked ? state.demoTracks[e.id] : null;
+            return { id: e.id, on_shift: on, lat: d ? d.lat : null, lng: d ? d.lng : null, acc: d ? d.acc : null, battery: d ? d.battery : null, age_sec: d ? Math.round((now - d.at) / 1000) : null, at: d ? new Date(d.at).toISOString() : null,
+              tracked: Boolean(e.tracked), trk_lat: tr ? tr.lat : null, trk_lng: tr ? tr.lng : null, trk_acc: tr ? tr.acc : null, trk_battery: tr ? tr.battery : null, trk_charging: tr ? tr.charging : null, trk_age_sec: tr ? Math.round((now - tr.at) / 1000) : null };
           });
           renderPhoneFinder();
           return Promise.resolve();
@@ -1537,8 +1520,9 @@
       function locatePhone(id) {
         const emp = getEmployeeById(id); if (!emp) return;
         const cur = state.liveLocs.find(function (x) { return x.id === id; }) || {};
-        state.locating[id] = { until: Date.now() + 45000, since: cur.at || '' };
         state.finderMapId = id;
+        if (!isOnShift(id)) { renderPhoneFinder(); loadLiveLocs(); return; }
+        state.locating[id] = { until: Date.now() + 45000, since: cur.at || '' };
         renderPhoneFinder();
         if (!SERVER_MODE) {
           setTimeout(function () {
@@ -1551,6 +1535,74 @@
         api('fc_admin_locate', { p_token: state.srvToken, p_user: id }).then(function () { loadLiveLocs(); })
           .catch(function (err) { delete state.locating[id]; renderPhoneFinder(); showToast(srvErrorText(err.code), 'error'); });
       }
+      // ---- Always-on tracking through the OwnTracks app ----
+      function ownTracksConfigLink(emp, key) {
+        const cfg = {
+          _type: 'configuration', mode: 3, url: (SUPABASE_URL || 'https://example.supabase.co') + '/functions/v1/owntracks?k=' + key,
+          auth: false, username: emp.id, deviceId: emp.id, tid: String(emp.id).replace(/\D/g, '').slice(-2) || 'FC',
+          monitoring: 1, extendedData: true, pubExtendedData: true, locatorInterval: 300, locatorDisplacement: 100, cmd: true
+        };
+        return 'owntracks:///config?inline=' + encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify(cfg)))));
+      }
+      // A normal https link (LINE and SMS make it tappable) that opens the setup page above.
+      function ownTracksShareUrl(emp, key) {
+        return location.origin + location.pathname + '#ot=' + encodeURIComponent(ownTracksConfigLink(emp, key));
+      }
+      function checkOwnTracksSetup() {
+        const m = /[#&]ot=([^&]+)/.exec(location.hash || '');
+        if (!m) return false;
+        const link = decodeURIComponent(m[1]);
+        if (link.indexOf('owntracks:///config?inline=') !== 0) return false;
+        document.getElementById('ot-setup-link').setAttribute('href', link);
+        document.getElementById('ot-setup').classList.remove('hidden');
+        return true;
+      }
+      function renderTrackSection(emp) {
+        const on = Boolean(emp.tracked);
+        const shown = state.trackLinks[emp.id];
+        return '<div class="rounded-2xl border border-slate-200 p-4 space-y-2.5">' +
+          '<h4 class="text-lg font-bold flex items-center gap-2"><i data-lucide="map-pinned" class="w-5 h-5 text-brand"></i>ติดตามตำแหน่งตลอดเวลา</h4>' +
+          (on
+            ? '<p class="text-sm text-emerald-700 font-semibold">เปิดอยู่ · ตำแหน่งและแบตจะขึ้นในการ์ดค้นหาโทรศัพท์</p>' +
+              (shown
+                ? '<p class="text-sm text-slate-600">ส่งลิงก์นี้ให้ ' + escapeHtml(firstName(emp.name)) + ' ทาง LINE แล้วให้เปิดบนโทรศัพท์ของตัวเอง</p>' +
+                  '<input readonly value="' + escapeHtml(shown) + '" aria-label="ลิงก์ตั้งค่า" class="w-full h-11 rounded-xl border border-slate-300 px-3 text-xs bg-slate-50" onclick="this.select()" />' +
+                  '<div class="flex flex-wrap gap-2">' +
+                    '<button type="button" data-action="track-copy" data-id="' + escapeHtml(emp.id) + '" class="h-10 px-4 rounded-full bg-ink text-white text-sm font-bold">คัดลอกลิงก์</button>' +
+                    '<a href="https://line.me/R/share?text=' + encodeURIComponent('ตั้งค่าส่งตำแหน่งให้หัวหน้างาน (FieldCheck): ' + shown) + '" target="_blank" rel="noopener" class="h-10 px-4 rounded-full bg-[#06C755] text-white text-sm font-bold flex items-center">ส่งทาง LINE</a>' +
+                  '</div>' +
+                  '<p class="text-xs text-slate-500">ลิงก์นี้เป็นรหัสเฉพาะของคนนี้ อย่าส่งให้คนอื่น ถ้าหลุดไป ให้กดปิดการติดตามแล้วเปิดใหม่ จะได้รหัสใหม่</p>'
+                : '<button type="button" data-action="track-on" data-id="' + escapeHtml(emp.id) + '" class="h-10 px-4 rounded-full bg-ink text-white text-sm font-bold">แสดงลิงก์ตั้งค่า</button>') +
+              '<div><button type="button" data-action="track-off" data-id="' + escapeHtml(emp.id) + '" class="text-sm text-rose-600 underline underline-offset-4">ปิดการติดตาม</button></div>'
+            : '<p class="text-sm text-slate-600">ให้ทีมงานติดตั้งแอป OwnTracks (ฟรี) หัวหน้างานจะเห็นตำแหน่งล่าสุดและแบตเตอรี่ได้ตลอดเวลา แม้ไม่ได้ลงเวลาหรือปิดแอป</p>' +
+              '<label class="flex items-start gap-2 text-sm cursor-pointer"><input id="track-consent" type="checkbox" class="w-5 h-5 mt-0.5 accent-ink shrink-0" /><span>ได้รับความยินยอมจาก ' + escapeHtml(firstName(emp.name)) + ' ให้ติดตามตำแหน่งตลอดเวลาแล้ว (ตามหลัก PDPA ควรเป็นลายลักษณ์อักษร)</span></label>' +
+              '<button type="button" data-action="track-on" data-id="' + escapeHtml(emp.id) + '" class="h-10 px-4 rounded-full bg-ink text-white text-sm font-bold">เปิดการติดตาม</button>') +
+        '</div>';
+      }
+      function setTracking(empId, on) {
+        const emp = getEmployeeById(empId); if (!emp) return;
+        const consentBox = document.getElementById('track-consent');
+        if (on && !emp.tracked && !(consentBox && consentBox.checked)) { showToast('ติ๊กยืนยันว่าได้รับความยินยอมจากทีมงานก่อน', 'error'); return; }
+        const done = function (key) {
+          if (on) state.trackLinks[empId] = ownTracksShareUrl(emp, key); else delete state.trackLinks[empId];
+          openMemberSheet(empId); loadLiveLocs();
+        };
+        if (!SERVER_MODE) {
+          emp.tracked = on; safeWriteStorage(STORAGE_KEY_EMPS, state.employees);
+          if (on && !state.demoTracks[empId]) {
+            const i = state.employees.indexOf(emp); const base = SIM_LOCATIONS.chonburi;
+            state.demoTracks[empId] = { lat: base.lat + 0.01 * Math.cos(i), lng: base.lng + 0.012 * Math.sin(i), acc: 10, battery: 64 - i * 9, charging: i === 0, at: Date.now() - (3 + i * 4) * 60000 };
+          }
+          showToast(on ? 'เปิดการติดตามแล้ว (เวอร์ชันทดสอบ)' : 'ปิดการติดตามแล้ว', on ? 'success' : 'info');
+          done('demo' + empId); return;
+        }
+        setBusy(true);
+        api('fc_admin_track', { p_token: state.srvToken, p_user: empId, p_on: on, p_consent: true })
+          .then(function (r) { return loadServerState().then(function () { return r; }); })
+          .then(function (r) { setBusy(false); showToast(on ? 'เปิดการติดตามแล้ว ส่งลิงก์ให้ทีมงาน' : 'ปิดการติดตามแล้ว', on ? 'success' : 'info'); done(r && r.key); })
+          .catch(function (err) { setBusy(false); handleSrvError(err); });
+      }
+
       function getTodayInGps(empId) {
         const t = getTodayDateStr();
         const log = state.logs.find(function (l) { return l.employeeId === empId && l.date === t && l.type === 'in' && l.gps && l.gps.lat != null; });
@@ -1576,15 +1628,17 @@
           let P = null;
           if (L.on_shift && L.lat != null && L.lng != null) P = { lat: L.lat, lng: L.lng, acc: L.acc, battery: L.battery, age: L.age_sec, src: 'live' };
           if (tIn && (!P || P.age > tIn.age)) P = tIn;
+          if (L.trk_lat != null && L.trk_lng != null && (!P || P.age > L.trk_age_sec)) P = { lat: L.trk_lat, lng: L.trk_lng, acc: L.trk_acc, battery: L.trk_battery, charging: L.trk_charging, age: L.trk_age_sec, src: 'trk' };
+          const tracked = Boolean(L.tracked || emp.tracked);
           const hasPos = Boolean(P);
           let dot = 'bg-slate-300', status;
-          if (!L.on_shift) status = '<span class="text-slate-400">ไม่อยู่ในเวลางาน</span>';
+          if (!L.on_shift && !hasPos) status = '<span class="text-slate-400">' + (tracked ? 'ติดตามตลอด · ยังไม่ได้รับตำแหน่งจาก OwnTracks' : 'ไม่อยู่ในเวลางาน') + '</span>';
           else if (!hasPos) status = '<span class="text-slate-500">อยู่ในเวลางาน · ยังไม่มีพิกัด</span>';
           else {
             dot = P.age < 300 ? 'bg-emerald-500' : (P.age < 1800 ? 'bg-amber-400' : 'bg-slate-400');
             status = '<span class="' + (P.age < 300 ? 'text-emerald-700 font-semibold' : 'text-slate-600') + '">' +
-              (P.src === 'in' ? 'ตอนลงเวลาเข้า ' + P.time + ' น.' : 'GPS ' + agoText(P.age)) + '</span>' +
-              (P.acc ? ' <span class="text-slate-400">·</span> ±' + Math.round(P.acc) + ' ม.' : '') + (P.battery != null ? ' <span class="text-slate-400">·</span> แบต ' + P.battery + '%' : '');
+              (P.src === 'in' ? 'ตอนลงเวลาเข้า ' + P.time + ' น.' : 'GPS ' + agoText(P.age)) + '</span>' + (!L.on_shift ? ' <span class="text-slate-400">· นอกเวลางาน</span>' : '') +
+              (P.acc ? ' <span class="text-slate-400">·</span> ±' + Math.round(P.acc) + ' ม.' : '') + (P.battery != null ? ' <span class="text-slate-400">·</span> <span class="' + (P.battery <= 15 ? 'text-rose-600 font-semibold' : '') + '">แบต ' + P.battery + '%' + (P.charging ? ' ชาร์จอยู่' : '') + '</span>' : '');
           }
           if (L.on_shift && asking) status += '<span class="block text-xs text-brand">ขอพิกัดล่าสุดจากเครื่องแล้ว จะอัปเดตเองเมื่อเครื่องส่งมา</span>';
           else if (L.on_shift && noReply) status += '<span class="block text-xs text-slate-500">เครื่องไม่ได้เปิดแอปอยู่ · แสดงพิกัดล่าสุดที่มี</span>';
@@ -1593,9 +1647,9 @@
           const btn = 'h-10 px-3 rounded-xl text-sm font-semibold flex items-center gap-1.5 disabled:opacity-40 ';
           return '<div class="rounded-2xl border ' + (open ? 'border-ink' : 'border-slate-200') + ' p-3 space-y-2.5">' +
             '<div class="flex items-center gap-2.5"><div class="relative">' + avatarHtml(emp, 'w-10 h-10 text-sm') + '<span class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full ring-2 ring-white ' + dot + '"></span></div>' +
-              '<div class="min-w-0 flex-1"><p class="font-bold truncate">' + escapeHtml(emp.name) + '</p><p class="text-xs leading-snug">' + status + '</p></div></div>' +
+              '<div class="min-w-0 flex-1"><p class="font-bold truncate">' + escapeHtml(emp.name) + (tracked ? ' <span class="align-middle ml-1 text-[11px] font-semibold text-brand bg-sky-50 border border-sky-200 rounded-full px-1.5 py-0.5">ติดตามตลอด</span>' : '') + '</p><p class="text-xs leading-snug">' + status + '</p></div></div>' +
             '<div class="flex flex-wrap gap-2">' +
-              '<button type="button" data-finder="locate" data-id="' + escapeHtml(emp.id) + '" class="' + btn + 'bg-ink text-white"' + (!L.on_shift ? ' disabled' : '') + '><i data-lucide="locate-fixed" class="w-4 h-4 text-vis"></i>ค้นหา</button>' +
+              '<button type="button" data-finder="locate" data-id="' + escapeHtml(emp.id) + '" class="' + btn + 'bg-ink text-white"' + (!L.on_shift && !tracked ? ' disabled' : '') + '><i data-lucide="locate-fixed" class="w-4 h-4 text-vis"></i>ค้นหา</button>' +
               '<button type="button" data-finder="map" data-id="' + escapeHtml(emp.id) + '" class="' + btn + 'bg-slate-100"' + (!hasPos ? ' disabled' : '') + '><i data-lucide="map" class="w-4 h-4"></i>' + (open ? 'ซ่อนแผนที่' : 'แผนที่') + '</button>' +
               (hasPos ? '<a href="https://www.google.com/maps/search/?api=1&query=' + L2.lat.toFixed(6) + ',' + L2.lng.toFixed(6) + '" target="_blank" rel="noopener" class="' + btn + 'bg-slate-100"><i data-lucide="navigation" class="w-4 h-4"></i>นำทาง</a>' : '') +
             '</div>' + (open ? '<div data-map-slot="' + L2.lat.toFixed(5) + ',' + L2.lng.toFixed(5) + '"></div>' : '') + '</div>';
@@ -3379,6 +3433,7 @@
               '<button type="button" data-action="set-pin" data-id="' + escapeHtml(emp.id) + '" class="h-11 px-4 rounded-full bg-ink text-white text-base font-bold">' + (state.pins[emp.id] ? 'เปลี่ยนรหัส' : 'ตั้งรหัส') + '</button>' +
             '</div>' +
           '</div>' +
+          renderTrackSection(emp) +
           '<div class="rounded-2xl border border-slate-200 p-4 space-y-2">' +
             '<h4 class="text-lg font-bold">หมายเลขเครื่องที่ใช้บันทึก</h4>' + renderDeviceListHtml(emp.id) +
           '</div>';
@@ -4386,10 +4441,7 @@
         document.getElementById('btn-export-csv').addEventListener('click', exportCsv);
         document.getElementById('btn-report-csv').addEventListener('click', exportReport);
         document.getElementById('btn-finder-refresh').addEventListener('click', function () { loadLiveLocs(); });
-        document.getElementById('btn-gmaps-howto').addEventListener('click', function () {
-          const box = document.getElementById('gmaps-howto'); const open = box.classList.toggle('hidden') === false;
-          this.setAttribute('aria-expanded', String(open));
-        });
+
         document.getElementById('phone-finder-list').addEventListener('click', function (e) {
           const b = e.target.closest('[data-finder]'); if (!b || b.disabled) return;
           const id = b.getAttribute('data-id');
@@ -4643,6 +4695,14 @@
               document.getElementById('signin-screen').classList.add('hidden');
               switchAccount(id);
             });
+          } else if (action === 'track-on') {
+            setTracking(id, true);
+          } else if (action === 'track-off') {
+            openConfirmModal('ปิดการติดตามตำแหน่ง?', 'หัวหน้างานจะไม่เห็นตำแหน่งจาก OwnTracks ของคนนี้อีก ลิงก์เดิมใช้ไม่ได้', function () { setTracking(id, false); });
+          } else if (action === 'track-copy') {
+            const t = state.trackLinks[id] || '';
+            const ok = function () { showToast('คัดลอกลิงก์แล้ว วางในแชท LINE ของทีมงานได้เลย', 'success'); };
+            if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () { showToast('คัดลอกไม่ได้ กดค้างที่ช่องลิงก์แล้วเลือกคัดลอก', 'error'); });
           } else if (action === 'set-pin') {
             if (!isCurrentUserAdmin()) return;
             const pinInput = document.getElementById('member-pin');
@@ -4834,7 +4894,7 @@
         state.adminAvatar = d.me.is_admin ? (d.me.avatar || '') : '';
         state.currentUserId = d.me.id;
         state.employees = (d.users || []).map(function (u) {
-          return { id: u.id, name: u.name, role: u.role, phone: u.phone || '', fuelRate: Number(u.base_rate) || 0, billAmount: Number(u.bill_default) || 0, avatar: u.avatar || '' };
+          return { id: u.id, name: u.name, role: u.role, phone: u.phone || '', fuelRate: Number(u.base_rate) || 0, billAmount: Number(u.bill_default) || 0, avatar: u.avatar || '', tracked: Boolean(u.tracked) };
         });
         state.pins = {};
         (d.users || []).forEach(function (u) { if (u.has_pin) state.pins[u.id] = true; });
@@ -4976,6 +5036,12 @@
       }
 
       function init() {
+        document.getElementById('ot-setup-close').addEventListener('click', function () {
+          document.getElementById('ot-setup').classList.add('hidden');
+          try { history.replaceState(null, '', location.pathname + location.search); } catch (err) { /* ignore */ }
+        });
+        checkOwnTracksSetup();
+        window.addEventListener('hashchange', checkOwnTracksSetup);
         const storedEmps = safeReadStorage(STORAGE_KEY_EMPS, null);
         state.employees = storedEmps ? storedEmps : DEFAULT_EMPLOYEES.slice();
         state.logs = safeReadStorage(STORAGE_KEY_LOGS, []);
@@ -5029,5 +5095,32 @@
       else init();
     })();
   </script>
+<div id="ot-setup" class="hidden fixed inset-0 z-[80] bg-slate-100 overflow-y-auto">
+  <div class="max-w-md mx-auto p-4 pb-10 space-y-3">
+    <div class="rounded-3xl bg-ink text-white p-5">
+      <p class="text-sm text-vis font-semibold">FieldCheck</p>
+      <h2 class="text-2xl font-bold leading-tight mt-1">ตั้งค่าส่งตำแหน่งให้หัวหน้างาน</h2>
+      <p class="text-sm text-white/80 mt-2">ทำครั้งเดียว หัวหน้างานจะเห็นตำแหน่งล่าสุดและแบตเตอรี่ของคุณ แม้ปิดแอป</p>
+    </div>
+    <div class="rounded-3xl bg-white p-4 space-y-3">
+      <p class="font-bold"><span class="inline-flex w-7 h-7 rounded-full bg-ink text-white items-center justify-center mr-2 text-sm">1</span>ติดตั้งแอป OwnTracks (ฟรี)</p>
+      <div class="grid grid-cols-2 gap-2">
+        <a href="https://play.google.com/store/apps/details?id=org.owntracks.android" target="_blank" rel="noopener" class="h-12 rounded-2xl bg-slate-100 font-semibold flex items-center justify-center">Android</a>
+        <a href="https://apps.apple.com/app/owntracks/id692424691" target="_blank" rel="noopener" class="h-12 rounded-2xl bg-slate-100 font-semibold flex items-center justify-center">iPhone</a>
+      </div>
+      <p class="font-bold"><span class="inline-flex w-7 h-7 rounded-full bg-ink text-white items-center justify-center mr-2 text-sm">2</span>กลับมาหน้านี้ แล้วแตะปุ่มนี้</p>
+      <a id="ot-setup-link" href="#" class="h-14 rounded-2xl bg-brand text-white text-lg font-bold flex items-center justify-center">ตั้งค่า OwnTracks อัตโนมัติ</a>
+      <p class="text-sm text-slate-600">ถ้าแอปถามว่าจะนำเข้าการตั้งค่า (Import) ไหม ให้แตะ <b>นำเข้า / Import</b></p>
+      <p class="font-bold"><span class="inline-flex w-7 h-7 rounded-full bg-ink text-white items-center justify-center mr-2 text-sm">3</span>อนุญาตตำแหน่ง</p>
+      <ul class="text-sm text-slate-700 list-disc pl-5 space-y-1">
+        <li>เมื่อแอปถามสิทธิ์ตำแหน่ง เลือก <b>ตลอดเวลา / Allow all the time</b></li>
+        <li>Android: ตั้งค่า → แอป → OwnTracks → แบตเตอรี่ → <b>ไม่จำกัด</b></li>
+        <li>iPhone: ตั้งค่า → OwnTracks → ตำแหน่ง → <b>ตลอดเวลา</b> และเปิด <b>รีเฟรชแอปเบื้องหลัง</b></li>
+      </ul>
+      <p class="text-xs text-slate-500">หยุดส่งตำแหน่งได้ทุกเมื่อ โดยแจ้งหัวหน้างาน หรือลบแอป OwnTracks ระบบเก็บเฉพาะตำแหน่งล่าสุด ไม่เก็บประวัติการเดินทาง</p>
+    </div>
+    <button id="ot-setup-close" type="button" class="w-full h-12 rounded-2xl bg-white font-semibold">ปิดหน้านี้</button>
+  </div>
+</div>
 </body>
 </html>
