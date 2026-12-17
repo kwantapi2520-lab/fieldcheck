@@ -509,9 +509,39 @@
         <div class="flex items-start justify-between gap-2">
           <div>
             <h2 class="text-lg font-bold flex items-center gap-2"><i data-lucide="smartphone" class="w-5 h-5 text-brand"></i>ค้นหาโทรศัพท์</h2>
-            <p class="text-sm text-slate-500">ตำแหน่งปัจจุบันของทีมงานระหว่างเวลางาน</p>
+            <p class="text-sm text-slate-500">ตำแหน่งปัจจุบันและแบตเตอรี่ของทีมงาน</p>
           </div>
           <button id="btn-finder-refresh" type="button" class="h-10 px-3 rounded-xl border border-slate-200 text-sm font-semibold flex items-center gap-1.5 shrink-0"><i data-lucide="refresh-cw" class="w-4 h-4"></i>รีเฟรช</button>
+        </div>
+        <div class="rounded-2xl bg-sky-50 border border-sky-200 p-3 space-y-2.5">
+          <div class="flex items-start gap-2.5">
+            <span class="w-10 h-10 rounded-xl bg-white flex items-center justify-center shrink-0"><i data-lucide="map-pinned" class="w-5 h-5 text-brand"></i></span>
+            <div class="min-w-0">
+              <p class="font-bold leading-snug">ตำแหน่งตลอดเวลา + แบตเตอรี่ ผ่าน Google Maps</p>
+              <p class="text-xs text-slate-600 leading-relaxed">ทีมงานที่แชร์ตำแหน่งให้บัญชี Google ของหัวหน้างานไว้ จะเห็นตำแหน่งปัจจุบันและแบตเหลือทันที แม้ไม่ได้เปิดแอป FieldCheck</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <a href="https://www.google.com/maps/@?api=1&amp;map_action=map" target="_blank" rel="noopener" class="h-10 px-3 rounded-xl bg-ink text-white text-sm font-semibold flex items-center gap-1.5"><i data-lucide="external-link" class="w-4 h-4 text-vis"></i>เปิด Google Maps</a>
+            <button id="btn-gmaps-howto" type="button" aria-expanded="false" class="h-10 px-3 rounded-xl bg-white border border-slate-200 text-sm font-semibold flex items-center gap-1.5"><i data-lucide="list-checks" class="w-4 h-4"></i>วิธีตั้งค่า</button>
+          </div>
+          <div id="gmaps-howto" class="hidden text-sm leading-relaxed space-y-2">
+            <p class="font-bold">ทีมงานทำครั้งเดียวบนโทรศัพท์ของตัวเอง</p>
+            <ol class="list-decimal pl-5 space-y-0.5">
+              <li>เปิดแอป Google Maps แตะรูปโปรไฟล์มุมขวาบน</li>
+              <li>แตะ <b>การแชร์ตำแหน่ง</b> → <b>แชร์ตำแหน่ง</b> (หรือ แชร์ใหม่)</li>
+              <li>เลือกระยะเวลา <b>จนกว่าคุณจะปิด</b></li>
+              <li>เลือกชื่อหรืออีเมล Google ของหัวหน้างาน แล้วแตะ <b>แชร์</b></li>
+              <li>iPhone เพิ่ม: การตั้งค่า → Google Maps → ตำแหน่ง → <b>ตลอดเวลา</b> และเปิด <b>รีเฟรชแอปเบื้องหลัง</b></li>
+            </ol>
+            <p class="font-bold">หัวหน้างานดูตำแหน่ง</p>
+            <ol class="list-decimal pl-5 space-y-0.5">
+              <li>กด <b>เปิด Google Maps</b> (ใช้บัญชี Google ที่ทีมงานแชร์ให้)</li>
+              <li>แตะรูปโปรไฟล์ → <b>การแชร์ตำแหน่ง</b> → แตะชื่อทีมงาน</li>
+              <li>จะเห็นตำแหน่งปัจจุบัน เวลาที่อัปเดต และแบตเตอรี่ที่เหลือ กด <b>เส้นทาง</b> เพื่อนำทางไปหา</li>
+            </ol>
+            <p class="text-xs text-slate-500">ควรมีความยินยอมเป็นลายลักษณ์อักษรจากทีมงาน เพราะการแชร์แบบนี้ส่งตำแหน่งตลอด รวมถึงนอกเวลางาน ทีมงานปิดการแชร์ได้เองทุกเมื่อ</p>
+          </div>
         </div>
         <div id="phone-finder-list" class="space-y-2"></div>
         <p class="text-xs text-slate-500 leading-relaxed">กดค้นหาแล้วเห็นตำแหน่งทันที จากพิกัด GPS ล่าสุดของเครื่อง หรือพิกัดตอนลงเวลาเข้า พร้อมกันนั้นระบบขอพิกัดใหม่จากเครื่อง ถ้าแอปเปิดอยู่จะอัปเดตเองภายในไม่กี่วินาที ทีมงานไม่ต้องกดอะไร ค้นหาได้ตั้งแต่ลงเวลาเข้าจนถึงลงเวลาออก</p>
@@ -4356,6 +4386,10 @@
         document.getElementById('btn-export-csv').addEventListener('click', exportCsv);
         document.getElementById('btn-report-csv').addEventListener('click', exportReport);
         document.getElementById('btn-finder-refresh').addEventListener('click', function () { loadLiveLocs(); });
+        document.getElementById('btn-gmaps-howto').addEventListener('click', function () {
+          const box = document.getElementById('gmaps-howto'); const open = box.classList.toggle('hidden') === false;
+          this.setAttribute('aria-expanded', String(open));
+        });
         document.getElementById('phone-finder-list').addEventListener('click', function (e) {
           const b = e.target.closest('[data-finder]'); if (!b || b.disabled) return;
           const id = b.getAttribute('data-id');
